@@ -79,6 +79,8 @@
         background: #080808;
         border: 1px solid #2a2a2a;
         overflow-x: auto;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
         font-size: 12px;
         color: #f0f0f0;
       }
@@ -163,9 +165,9 @@
         {
           "@type": "TechArticle",
           "@id": "https://statebornlabs.com/tr-2026-06/#article",
-          "headline": "TR-2026-06 (Rev 1.0) | Exhaustive Proofs for a 108-Byte ECG Routine and an Encrypted Cytology Review Flag",
-          "description": "TR-2026-06 (Rev 1.0) checks all 4,294,967,296 input and state combinations of a Thumb routine and all 128 flag patterns of a two-gate cytology circuit. Download the standalone C11 verifier.",
-          "version": "1.0",
+          "headline": "TR-2026-06 (Rev 1.0.1) | Exhaustive Proofs for a 108-Byte ECG Routine and a Two-Gate Cytology Rule, with Encrypted TFHE Evaluation",
+          "description": "TR-2026-06 (Rev 1.0.1) checks all 4,294,967,296 input and state combinations of a Thumb routine and all 128 flag patterns of a two-gate cytology circuit, paired with separate TFHE measurements. Download the standalone C11 verifier.",
+          "version": "1.0.1",
           "datePublished": "2026-12-16",
           "dateModified": "2026-12-16",
           "url": "https://statebornlabs.com/tr-2026-06/",
@@ -188,9 +190,9 @@
         {
           "@type": "SoftwareSourceCode",
           "@id": "https://statebornlabs.github.io/#tr06-c11",
-          "name": "TR-2026-06 (Rev 1.0) ISO C11 applied verifier",
-          "identifier": "Stateborn-TR-2026-06-Rev1.0",
-          "version": "1.0",
+          "name": "TR-2026-06 (Rev 1.0.1) ISO C11 applied verifier",
+          "identifier": "Stateborn-TR-2026-06-Rev1.0.1",
+          "version": "1.0.1",
           "programmingLanguage": "ISO C11",
           "url": "https://statebornlabs.github.io/tr-2026-06/",
           "codeRepository": "https://github.com/StatebornLabs/statebornlabs.github.io",
@@ -204,14 +206,14 @@
             "@type": "MediaObject",
             "contentUrl": "https://statebornlabs.github.io/tr-2026-06/stateborn_tr06_applied_verify.c",
             "encodingFormat": "text/x-c",
-            "sha256": "bb6f3e76b0c91d3a1f000570678e38595fcc80405fcb98bbda24937194984aaf"
+            "sha256": "b80d3f9c1878f958303b05ab6da98ba16a71bca6cfe85987bacee6d5cd211971"
           }
         },
         {
           "@type": "Dataset",
           "@id": "https://statebornlabs.github.io/#tr06-summary",
-          "name": "TR-2026-06 (Rev 1.0) applied proofs and experimental results",
-          "version": "1.0",
+          "name": "TR-2026-06 (Rev 1.0.1) applied proofs and experimental results",
+          "version": "1.0.1",
           "description": "Static proofs, retrospective ECG and cytology results, and TFHE measurements.",
           "creator": {
             "@id": "https://statebornlabs.com/#organization"
@@ -223,7 +225,7 @@
             "@type": "DataDownload",
             "contentUrl": "https://statebornlabs.github.io/tr-2026-06/public_tr06_verified_summary.json",
             "encodingFormat": "application/json",
-            "sha256": "02c708d78429a69878a8dcd4f4b87416027633190287d455989f2013fb20a7f5"
+            "sha256": "a833e0fd2fadda3f2a958138598637b3043af48805c23a24c096377386ef43f5"
           }
         }
       ]
@@ -250,7 +252,7 @@ make verify-gpr</pre>
       <p>
         The audited AArch64 and x86_64 verifier builds with <code>-mgeneral-regs-only</code> contained 0 floating-point and 0 SIMD instructions. This applies to the compiled verifier code. Default optimization can emit vector instructions.
       </p>
-      <h2>2. Applied proofs &middot; TR-2026-06 (Rev 1.0)</h2>
+      <h2>2. Applied proofs &middot; TR-2026-06 (Rev 1.0.1)</h2>
       <p>
         A single ISO C11 file decodes the 108-byte ARMv6-M Thumb ECG routine, computes all nine cycle classes across 4,294,967,296 combinations, and replays the 46-cycle worst case. It also checks the two-gate cytology circuit on 128 inputs and rejects all 32 single-bit truth-table mutations. Dataset scores and TFHE timings come from separate experiments.
       </p>
@@ -279,8 +281,8 @@ make verify-gpr</pre>
       <h2>4. Canonical Technical Releases on statebornlabs.com</h2>
       <div class="release-list">
         <div class="release-item">
-          <strong>Release 05 &middot; TR-2026-06 (Rev 1.0) &middot; Exhaustive Proofs for a 108-Byte ECG Routine and an Encrypted Cytology Review Flag</strong>
-          <p>The 108-byte ECG routine met the 88-cycle deadline under the zero-wait ARMv6-M timing model. Its 26 output and state bits matched a 2,106-gate circuit. In a separate TFHE experiment, encrypted results matched plaintext on 114/114 cases per model. The LUT4 and trained linear models agreed on those cases yet differed on 14 of 128 possible inputs.</p>
+          <strong>Release 05 &middot; TR-2026-06 (Rev 1.0.1) &middot; Exhaustive Proofs for a 108-Byte ECG Routine and a Two-Gate Cytology Rule, with Encrypted TFHE Evaluation</strong>
+          <p>The 108-byte ECG routine met the 88-cycle deadline under the zero-wait ARMv6-M timing model. Its 26 output and state bits matched a 2,106-gate circuit. In a separate TFHE experiment, encrypted results matched plaintext on 114/114 cases per model. The two-gate LUT4 and trained linear models agreed on all 114 held-out cases yet differed on 14 of 128 possible inputs.</p>
           <a href="https://statebornlabs.com/tr-2026-06/">Read Canonical Release TR-2026-06 on statebornlabs.com &rarr;</a>
         </div>
 

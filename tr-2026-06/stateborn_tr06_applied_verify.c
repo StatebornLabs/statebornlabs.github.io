@@ -1,4 +1,4 @@
-/* Stateborn Labs Inc. | TR-2026-06 (Rev 1.0) | Standalone ISO C11
+/* Stateborn Labs Inc. | TR-2026-06 (Rev 1.0.1) | Standalone ISO C11
  * cc -std=c11 -O3 -Wall -Wextra -Werror stateborn_tr06_applied_verify.c -o tr06_verify
  * ./tr06_verify [--witnesses]   (adds the complete Thumb mutation ledger)
  *
@@ -2014,7 +2014,7 @@ int main(int argc,char **argv) {
     sweep();
     reset();
     if(!wdbc_prove()) return 1;
-    printf("{\"public_verifier\":\"Stateborn-TR-2026-06-Rev1.0\",\"status\":\"PASS\",\"act1\":");
+    printf("{\"public_verifier\":\"Stateborn-TR-2026-06-Rev1.0.1\",\"status\":\"PASS\",\"act1\":");
     ecg_print(argc==2);
     printf(",\"act2\":");
     wdbc_print();

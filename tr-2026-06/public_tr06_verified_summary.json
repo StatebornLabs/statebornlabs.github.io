@@ -1,13 +1,13 @@
 {
   "report_id": "TR-2026-06",
-  "revision": "1.0",
-  "release": "TR-2026-06 (Rev 1.0)",
-  "title": "Exhaustive Proofs for a 108-Byte ECG Routine and an Encrypted Cytology Review Flag",
+  "revision": "1.0.1",
+  "release": "TR-2026-06 (Rev 1.0.1)",
+  "title": "Exhaustive Proofs for a 108-Byte ECG Routine and a Two-Gate Cytology Rule, with Encrypted TFHE Evaluation",
   "publisher": "Stateborn Labs Inc.",
   "date": "2026-12-16",
   "source": {
     "file": "stateborn_tr06_applied_verify.c",
-    "sha256": "bb6f3e76b0c91d3a1f000570678e38595fcc80405fcb98bbda24937194984aaf",
+    "sha256": "b80d3f9c1878f958303b05ab6da98ba16a71bca6cfe85987bacee6d5cd211971",
     "language": "ISO C11",
     "dependencies": "C standard library only",
     "build": "cc -std=c11 -O3 -Wall -Wextra -Werror stateborn_tr06_applied_verify.c -o tr06_verify",
@@ -16,7 +16,7 @@
     "instruction_scope": "0 FP and 0 SIMD in audited AArch64 and x86_64 -mgeneral-regs-only verifier code and the ARMv6-M Thumb routine. Default builds may vectorize. System libraries and TFHE excluded."
   },
   "scope": "The public_verifier, status, act1 and act2 fields reproduce the default executable output. The experiments below are prior measurements and estimates. No raw recordings, patient rows, keys or encrypted sessions are required for verification.",
-  "public_verifier": "Stateborn-TR-2026-06-Rev1.0",
+  "public_verifier": "Stateborn-TR-2026-06-Rev1.0.1",
   "status": "PASS",
   "act1": {
     "verdict": "UNSAT",
@@ -844,6 +844,28 @@
       "quantizer": "clip(adc,0,2047) >> 3",
       "window_samples": 54,
       "protocol": "chronological one-to-one beat matching, no trimming or delay correction",
+      "beat_codes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        25,
+        30,
+        34,
+        35,
+        38,
+        41
+      ],
+      "state_init": "peak=0, age=0, lag initialized to quantized sample 0 at stream start",
       "hours": 13.040123456790123,
       "metrics": {
         "f1": 0.9661684871476225,
@@ -919,7 +941,7 @@
       },
       "power_model": {
         "volts": 3,
-        "datasheet": "STM32L011x3/4 Tables 22, 26, 27, 28. Typical, Flash on. No peripherals.",
+        "datasheet": "STM32L011x3/4 DocID027973 Rev 5, Tables 27-28 (Low-power Run from Flash and Low-power Sleep with Flash on at 32 kHz, 3 V model)",
         "hz": 32000,
         "observed_mean": {
           "active_contribution_uW": 23.381481891568047,
