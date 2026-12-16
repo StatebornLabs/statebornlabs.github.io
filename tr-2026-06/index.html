@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#000000">
+    <title>TR-2026-06 (Rev 1.0) | Exhaustive Proofs for a 108-Byte ECG Routine and an Encrypted Cytology Review Flag | Stateborn Labs Inc.</title>
+    <meta name="description" content="TR-2026-06 (Rev 1.0) checks all 4,294,967,296 input and state combinations of a Thumb routine and all 128 flag patterns of a two-gate cytology circuit. Download the standalone C11 verifier.">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <link rel="canonical" href="https://statebornlabs.com/tr-2026-06/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="TR-2026-06 (Rev 1.0) | Exhaustive Proofs for a 108-Byte ECG Routine and an Encrypted Cytology Review Flag">
+    <meta property="og:description" content="TR-2026-06 (Rev 1.0) checks all 4,294,967,296 input and state combinations of a Thumb routine and all 128 flag patterns of a two-gate cytology circuit. Download the standalone C11 verifier.">
+    <meta property="og:url" content="https://statebornlabs.com/tr-2026-06/">
+    <meta property="og:image" content="https://statebornlabs.com/stateborn-og.png">
+    <meta property="og:image:alt" content="Stateborn Labs Inc. emblem on obsidian black">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="TR-2026-06 (Rev 1.0) | Exhaustive Proofs for a 108-Byte ECG Routine and an Encrypted Cytology Review Flag">
+    <meta name="twitter:description" content="TR-2026-06 (Rev 1.0) checks all 4,294,967,296 input and state combinations of a Thumb routine and all 128 flag patterns of a two-gate cytology circuit. Download the standalone C11 verifier.">
+    <meta name="twitter:image" content="https://statebornlabs.com/stateborn-og.png">
+    <meta name="twitter:image:alt" content="Stateborn Labs Inc. emblem on obsidian black">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        background: #000;
+        color: #f4f4f4;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      button, input, textarea { font: inherit; }
+      :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      .page {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: min(100%, 760px);
+        min-height: 100vh;
+        margin: 0 auto;
+        padding: 16px 24px 56px;
+      }
+
+
+      .section-kicker {
+        margin: 0 0 6px;
+        color: #fff;
+        font-family: Consolas, "SF Mono", "Courier New", monospace;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+
+      .doc-nav {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 0;
+        margin-bottom: 24px;
+        border-bottom: 1px solid #262626;
+        font-family: Consolas, "SF Mono", "Courier New", monospace;
+        font-size: 11.5px;
+      }
+
+      .doc-nav a {
+        color: #d6d6d6;
+        text-decoration: none;
+        border-bottom: 1px solid #444;
+      }
+      .doc-nav a:hover { color: #fff; border-color: #fff; }
+
+      .doc-article {
+        width: 100%;
+        font-family: Consolas, "SF Mono", "Courier New", monospace;
+        font-size: 12.5px;
+        line-height: 1.68;
+        color: #d0d0d0;
+        overflow-wrap: break-word;
+      }
+
+      .doc-article code {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+
+      .doc-article h1 {
+        margin: 6px 0 12px;
+        color: #fff;
+        font-size: 18px;
+        line-height: 1.38;
+      }
+
+      .doc-article h2 {
+        margin: 28px 0 10px;
+        padding-top: 18px;
+        border-top: 1px solid #222;
+        color: #fff;
+        font-size: 12.5px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .doc-article p { margin: 0 0 14px; }
+      .doc-article ul { margin: 0 0 16px; padding-left: 18px; }
+      .doc-article li { margin-bottom: 8px; }
+      .doc-article strong { color: #fff; }
+
+      .doc-notice {
+        padding: 12px 14px;
+        margin: 14px 0 22px;
+        border: 1px solid #2c2c2c;
+        background: #070707;
+        color: #9e9e9e;
+        font-size: 11.5px;
+        line-height: 1.55;
+      }
+
+      .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        margin: 14px 0 18px;
+      }
+
+      .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 11.5px;
+      }
+
+      .data-table th,
+      .data-table td {
+        padding: 9px 10px;
+        border: 1px solid #262626;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .data-table th {
+        background: #0c0c0c;
+        color: #fff;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-size: 10.5px;
+      }
+
+      .data-table tr.highlight td {
+        background: #0f0f0f;
+        color: #fff;
+        border-color: #444;
+      }
+
+
+      .doc-sibling-nav {
+        margin: 14px 0 0;
+        padding-top: 14px;
+        border-top: 1px solid #222;
+        font-size: 11.5px;
+        color: #9e9e9e;
+      }
+
+      .doc-sibling-nav a {
+        color: #f4f4f4;
+        text-decoration: none;
+        border-bottom: 1px solid #555;
+      }
+      .doc-sibling-nav a:hover { color: #fff; border-color: #fff; }
+
+      .doc-cta-box {
+        margin: 28px 0 12px;
+        padding: 18px 20px;
+        border: 1px solid #444;
+        background: #080808;
+      }
+
+      .doc-cta-btn {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 11px 16px;
+        background: #f4f4f4;
+        color: #000;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 11.5px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .doc-cta-btn:hover { background: #ccc; }
+
+
+      .site-footer {
+        width: 100%;
+        margin-top: 40px;
+        padding-top: 18px;
+        border-top: 1px solid #262626;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px 16px;
+        font-family: Consolas, "SF Mono", "Courier New", monospace;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        color: #8c8c8c;
+      }
+
+      .footer-ip {
+        width: 100%;
+        margin-top: 6px;
+        color: #858585;
+        font-size: 10.5px;
+        line-height: 1.45;
+      }
+
+      .site-footer a {
+        color: #b5b5b5;
+        text-decoration: none;
+        border-bottom: 1px solid #444;
+      }
+      .site-footer a:hover { color: #fff; border-color: #fff; }
+
+
+      @media (max-width: 640px) { .page { padding: 10px 18px 48px; } .site-footer { flex-direction: column; } }
+    </style>
+    <style>
+      .doc-article a:not(.doc-cta-btn) { color: #f4f4f4; text-underline-offset: 3px; }
+      .doc-article pre { padding: 12px; border: 1px solid #2e2e2e; background: #080808; overflow-x: auto; }
+      .doc-article pre code { font: inherit; }
+      .doc-nav { flex-wrap: wrap; gap: 10px; }
+      .doc-notice p:last-child { margin-bottom: 0; }
+      .data-table td:not(:first-child), .data-table th:not(:first-child) { text-align: right; }
+      .data-table td { white-space: nowrap; }
+      #cycles { max-width: 27rem; }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://statebornlabs.com/#organization",
+          "name": "Stateborn Labs Inc.",
+          "url": "https://statebornlabs.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://statebornlabs.com/state-born-labs-logo.png"
+          }
+        },
+        {
+          "@type": "TechArticle",
+          "@id": "https://statebornlabs.com/tr-2026-06/#article",
+          "headline": "TR-2026-06 (Rev 1.0) | Exhaustive Proofs for a 108-Byte ECG Routine and an Encrypted Cytology Review Flag",
+          "description": "TR-2026-06 (Rev 1.0) checks all 4,294,967,296 input and state combinations of a Thumb routine and all 128 flag patterns of a two-gate cytology circuit. Download the standalone C11 verifier.",
+          "version": "1.0",
+          "datePublished": "2026-12-16",
+          "dateModified": "2026-12-16",
+          "url": "https://statebornlabs.com/tr-2026-06/",
+          "mainEntityOfPage": "https://statebornlabs.com/tr-2026-06/",
+          "author": {
+            "@id": "https://statebornlabs.com/#organization"
+          },
+          "publisher": {
+            "@id": "https://statebornlabs.com/#organization"
+          },
+          "mentions": [
+            {
+              "@id": "https://statebornlabs.github.io/#tr06-c11"
+            },
+            {
+              "@id": "https://statebornlabs.github.io/#tr06-summary"
+            }
+          ]
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "@id": "https://statebornlabs.github.io/#tr06-c11",
+          "name": "TR-2026-06 (Rev 1.0) ISO C11 applied verifier",
+          "identifier": "Stateborn-TR-2026-06-Rev1.0",
+          "version": "1.0",
+          "programmingLanguage": "ISO C11",
+          "url": "https://statebornlabs.github.io/tr-2026-06/",
+          "codeRepository": "https://github.com/StatebornLabs/statebornlabs.github.io",
+          "author": {
+            "@id": "https://statebornlabs.com/#organization"
+          },
+          "subjectOf": {
+            "@id": "https://statebornlabs.com/tr-2026-06/#article"
+          },
+          "encoding": {
+            "@type": "MediaObject",
+            "contentUrl": "https://statebornlabs.github.io/tr-2026-06/stateborn_tr06_applied_verify.c",
+            "encodingFormat": "text/x-c",
+            "sha256": "bb6f3e76b0c91d3a1f000570678e38595fcc80405fcb98bbda24937194984aaf"
+          }
+        },
+        {
+          "@type": "Dataset",
+          "@id": "https://statebornlabs.github.io/#tr06-summary",
+          "name": "TR-2026-06 (Rev 1.0) applied proofs and experimental results",
+          "version": "1.0",
+          "description": "Static proofs, retrospective ECG and cytology results, and TFHE measurements.",
+          "creator": {
+            "@id": "https://statebornlabs.com/#organization"
+          },
+          "subjectOf": {
+            "@id": "https://statebornlabs.com/tr-2026-06/#article"
+          },
+          "distribution": {
+            "@type": "DataDownload",
+            "contentUrl": "https://statebornlabs.github.io/tr-2026-06/public_tr06_verified_summary.json",
+            "encodingFormat": "application/json",
+            "sha256": "02c708d78429a69878a8dcd4f4b87416027633190287d455989f2013fb20a7f5"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Stateborn Labs Inc.",
+              "item": "https://statebornlabs.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "TR-2026-06 (Rev 1.0)",
+              "item": "https://statebornlabs.com/tr-2026-06/"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body>
+    <main class="page">
+      <nav class="doc-nav" aria-label="Breadcrumb">
+        <a href="/">&larr; Verification companion</a>
+        <span>TECHNICAL RELEASE &middot; TR-2026-06 (Rev 1.0)</span>
+      </nav>
+
+      <article class="doc-article">
+        <div class="section-kicker">Stateborn Labs Inc. &middot; Autonomous R&amp;D Release 05 &middot; Dec 16, 2026</div>
+        <h1>Exhaustive Proofs for a 108-Byte ECG Routine and an Encrypted Cytology Review Flag</h1>
+        <p>
+          The slowest tick in 16,900,000 held-out ECG samples took <strong>44 cycles</strong> in the emulator. A proof over every input and memory state found a <strong>46-cycle</strong> tick. In a second experiment, two cytology models agreed on all 114 held-out cases. Checking every possible flag pattern found <strong>14 disagreements</strong>.
+        </p>
+        <div class="doc-notice">
+          <strong>What you can reproduce</strong>
+          <p>One <a href="/tr-2026-06/stateborn_tr06_applied_verify.c">standalone ISO C11 verifier</a> decodes the machine code, checks two lookup-table circuits and replays counterexamples. The <a href="/tr-2026-06/public_tr06_verified_summary.json">JSON summary</a> also reports the separate dataset and encrypted inference experiments. Running the verifier requires neither patient data nor encryption keys.</p>
+          <p>Both studies concern retrospective engineering tests. A pulse marks a detection. A positive cytology bit requests review. Neither study establishes clinical validity or medical-device clearance.</p>
+        </div>
+
+        <h2>1. Act 1 &middot; A 108-byte ECG routine under an 88-cycle deadline</h2>
+        <p>
+          At 360 samples per second, a 32 kHz clock supplies 88.89 cycles per sample. We allowed 88 whole cycles. The <strong>108-byte ARMv6-M Thumb machine-code routine</strong> consists of 54 two-byte instructions with 0 floating-point or SIMD opcodes, 0 calls and 0 stack bytes. Three bytes of persistent SRAM hold the peak (5 bits), age (11 bits) and lag (8 bits).
+        </p>
+        <p>
+          The verifier starts with the actual bytes and symbolically executes each reachable path using reduced ordered binary decision diagrams (ROBDDs). The zero-wait ARMv6-M cycle-accurate ISA emulator uses Cortex-M0+ cycle costs from Arm DDI 0484C Table 3-1. The model counts entry through <code>BX LR</code> inclusive, with the zero-extended sample in <code>r0</code> and the state base <code>0x20000000</code> in <code>r1</code>. It excludes the caller, interrupts, contention and fetch stalls.
+        </p>
+        <ul>
+          <li><strong>Blanking.</strong> Let <code>D = |sample &minus; lag|</code>. A beat is forbidden while age is below 72 or D is below 3. Once age reaches 72, D of at least 13 requires a beat.</li>
+          <li><strong>Loss of detection.</strong> A beat resets age to zero. Otherwise age advances by one and saturates at 1,440. The second output is high exactly when the new age is 1,440. This 4-second rule is an offline firmware state-transition contract. A false beat can reset the timer. The loss-of-detection output cannot diagnose asystole or direct therapy.</li>
+          <li><strong>State update.</strong> The new lag is <code>floor((sample + 7 &times; lag + 4) / 8)</code>. The routine captures D, capped at 31, on a beat or when D exceeds the peak during the first 28 ticks after reset. Otherwise it holds the peak.</li>
+        </ul>
+        <p>
+          Across all <strong>4,294,967,296</strong> combinations of the 8-bit sample and 24-bit state, including ages above the saturation point, the violation query returned <strong>UNSAT</strong>. There were 0 violations of the blanking, timer, arithmetic, memory, output or timing constraints. The verifier separately evaluates all <strong>2,106</strong> <code>SB_LUT4</code> gates and finds <strong>0 mismatches across all 26 bits</strong> of next state and output. The timing proof applies to the Thumb routine.
+        </p>
+
+        <h2>2. Nine cycle classes and a replayable worst case</h2>
+        <p>
+          Each row counts assignments to the entire 32-bit input, independent of their frequency in a recording. The nine disjoint classes cover the full domain. The 22 reachable execution paths produce a shared transition and timing graph with 3,096 reachable nonterminals.
+        </p>
+        <div class="table-wrap">
+          <table class="data-table" id="cycles" aria-label="Exact cycle distribution for the Thumb routine">
+            <thead><tr><th scope="col">Cycles per tick</th><th scope="col">Assignments</th></tr></thead>
+            <tbody>
+              <tr><td>31</td><td>3,780,008,960</td></tr>
+              <tr><td>36</td><td>92,274,688</td></tr>
+              <tr><td>37</td><td>97,535,360</td></tr>
+              <tr><td>38</td><td>7,034,496</td></tr>
+              <tr><td>39</td><td>143,742,784</td></tr>
+              <tr><td>41</td><td>70,564,928</td></tr>
+              <tr><td>43</td><td>45,158,400</td></tr>
+              <tr><td>44</td><td>40,572,560</td></tr>
+              <tr><td>46</td><td>18,075,120</td></tr>
+            </tbody>
+            <tfoot><tr class="highlight"><td>Total</td><td>4,294,967,296</td></tr></tfoot>
+          </table>
+        </div>
+        <p>
+          The best case takes <strong>31 cycles</strong>. The scalar Thumb interpreter replays a worst-case execution time (WCET) of <strong>46 cycles</strong> at <code>sample=128, lag=121, age=1536, peak=16</code>. It returns output 2 with lag 122, age 1,440 and peak 16. This starting age exceeds the normal saturation limit. The verifier deliberately includes such states.
+        </p>
+        <p>
+          Flipping each of the <strong>864</strong> machine-code bits in turn produced <strong>388 SAT</strong> violations with concrete replays, <strong>432</strong> images rejected by decoding or control-flow checks and <strong>44</strong> variants satisfying the contract. Contract compliance allows differences outside the required behavior. Flipping bit 401 violates the contract by suppressing a required pulse at <code>sample=0, lag=13, age=1024, peak=28</code>. A separate test flips one truth-table bit in each of the 26 output gates, one at a time, and replays all 26 discrepancies at the all-zero input and state.
+        </p>
+
+        <h2>3. Held-out ECG results and the cost of meeting the deadline</h2>
+        <p>
+          The <a href="https://physionet.org/content/mitdb/1.0.0/">MIT-BIH Arrhythmia Database 1.0.0</a> contains 48 continuous recordings from 47 people. Training used 22 people. The patient-disjoint test covered 25 people across 26 recordings, keeping records 201 and 202 together. We used channel zero, clipped the ADC to 0&ndash;2,047 and kept the high eight bits. The custom scorer matched pulses to annotations one-to-one in chronological order within &plusmn;54 samples (150 ms), without trimming or delay correction.
+        </p>
+        <p>
+          Over <strong>16,900,000 samples</strong> (13.04 hours), the routine marked <strong>59,087 / 59,223</strong> reference beats, yielding <strong>99.77% sensitivity</strong>. It missed 136 beats and emitted 4,002 extra pulses (306.9 per hour), including 3,063 on record 107. Precision was 93.66% and F1 was 0.9662. The timer reached its limit six times.
+        </p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="ECG comparison on the same held-out samples">
+          <table class="data-table" id="ecg-models">
+            <thead><tr><th scope="col">Routine</th><th scope="col">Flash bytes</th><th scope="col">Mean cycles</th><th scope="col">Observed max cycles</th><th scope="col">F1</th></tr></thead>
+            <tbody>
+              <tr><td>Thumb</td><td>108</td><td>38.49</td><td>44</td><td>0.9662</td></tr>
+              <tr><td>threshold</td><td>82</td><td>41.79</td><td>46</td><td>0.8795</td></tr>
+              <tr><td>int8_tree</td><td>166</td><td>89.74</td><td>200</td><td>0.9536</td></tr>
+              <tr><td>slope_iir</td><td>242</td><td>106.64</td><td>139</td><td>0.9927</td></tr>
+              <tr><td>int8_mlp</td><td>492</td><td>928.06</td><td>1,182</td><td>0.9962</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The MLP and slope filter had higher F1, but both exceeded the 88-cycle limit, as did the integer tree. The smaller threshold baseline stayed within budget in replay and had lower F1. The observed maxima are empirical. Only the 108-byte routine has a formal WCET here.
+        </p>
+        <p>
+          <strong>Modeled core and Flash power.</strong> The <a href="https://www.st.com/resource/en/datasheet/stm32l011d4.pdf">STM32L011x3/4 datasheet</a> gives typical 3 V, Flash-on currents of 18 &micro;A running and 13 &micro;A asleep at 32 kHz (Tables 22 and 26&ndash;28). At 38.49 cycles per tick the run fraction is 43.30%. Ideal sleep between ticks gives <strong>45.5 &micro;W</strong> on average, rising to 46.76 &micro;W if every tick takes 46 cycles. These are estimates. No board power was measured. The model excludes analog circuitry, ADC, oscillator startup and board peripherals.
+        </p>
+        <p>
+          The separate adaptation experiment admitted 0/33 unsafe proposals. On training subjects, 11 updates passed the formal checks. Missed beats on later segments fell from 400 to 185, while extra pulses rose from 337 to 392. Sensitivity rose from 99.05% to 99.56% in aggregate. Three of the 11 updates reduced F1. A transition guarantee can survive a change in waveform even when accuracy falls.
+        </p>
+
+        <h2>4. Act 2 &middot; A review flag that cannot be withdrawn by adding evidence</h2>
+        <p>
+          A second circuit takes seven encoded cytology flags. Each of its two four-input lookup tables uses a 16-bit truth mask. The first combines flags 0&ndash;3 with mask <code>0xe000</code>. The second combines flags 4&ndash;6 and the first result with mask <code>0xe880</code>. Each list starts with the least significant address bit.
+        </p>
+        <p>
+          Across all <strong>128</strong> assignments, the static ROBDD proof finds exact equivalence to seven symbolic rules. The circuit and proof predicates share <strong>39 reachable nonterminals</strong>. Adding an adverse flag never cancels review on any of the <strong>448</strong> single-flag edges. All seven flags are essential, meaning each can change the output for some input.
+        </p>
+        <p>
+          The verifier rejects <strong>32/32</strong> single-bit truth-table mutations and replays a witness for each. Of these, <strong>17</strong> allow revocation. The remaining <strong>15</strong> stay monotone while violating the specified rules. Testing monotonicity alone would miss them.
+        </p>
+        <p>
+          The trained linear baseline requests review when at least five flags are set. It agreed with the circuit on every held-out case, yet they differ on <strong>14</strong> of the 128 possible inputs. With only flags 4, 5 and 6 set (input 112), the circuit alone requests review. With only flags 0 through 4 set (input 31), the linear model alone does.
+        </p>
+        <p>
+          Can one programmable bootstrap (PBS) implement the circuit via a weighted address from 0 to 15? Each of the <strong>6,435</strong> positive integer weight vectors with sum &lt;= 15 maps at least one pair of opposite decisions to the same address. That leaves <strong>0 matches</strong> even for an arbitrary lookup on that sum. A wider range changes the result. Weights <code>[1,1,2,2,5,5,5]</code> with threshold 15 and sum 21 reproduce all 128 decisions.
+        </p>
+
+        <h2>5. Encrypted evaluation on 114 held-out cases</h2>
+        <p>
+          The <a href="https://doi.org/10.24432/C5DW2B">UCI Breast Cancer Wisconsin (Diagnostic) dataset</a> (Wolberg, Street and Mangasarian, CC BY 4.0) contains 569 case IDs. Seeded SHA-256 ordering within each class assigned 341 cases to training, 114 to validation and 114 to testing. The LUT4 model flagged 39/42 malignant cases and left all 72/72 benign cases unflagged. Accuracy was <strong>97.37%</strong>, specificity was <strong>100.00%</strong> and hard-bit AUROC was <strong>0.9643</strong> with half credit for ties. A negative result grants no clearance.
+        </p>
+        <p>
+          Each of the four models produced <strong>114/114</strong> decrypted outputs identical to its own plaintext outputs, with 0 mismatches. The table reports server evaluation times per case on an Apple M3 Max. Timing covers homomorphic arithmetic and bootstraps, excluding key and file I/O. Input bytes count serialized ciphertexts before request framing.
+        </p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Encrypted evaluation on the WDBC test split">
+          <table class="data-table" id="tfhe-models">
+            <thead><tr><th scope="col">Model</th><th scope="col">PBS</th><th scope="col">Input bytes</th><th scope="col">Median ms</th><th scope="col">Mean ms</th><th scope="col">Malignant flagged</th><th scope="col">Benign unflagged</th></tr></thead>
+            <tbody>
+              <tr><td>lut4</td><td>2</td><td>115,248</td><td>33.74</td><td>33.94</td><td>39/42</td><td>72/72</td></tr>
+              <tr><td>packed_lut4</td><td>2</td><td>32,928</td><td>34.29</td><td>34.56</td><td>39/42</td><td>72/72</td></tr>
+              <tr><td>linear</td><td>1</td><td>115,248</td><td>16.88</td><td>16.97</td><td>39/42</td><td>72/72</td></tr>
+              <tr><td>cart</td><td>3</td><td>115,248</td><td>51.30</td><td>51.48</td><td>40/42</td><td>72/72</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The linear baseline was fastest. CART flagged one more malignant case and took 1.52&times; the median evaluation time of the unpacked LUT4 model. Packing seven flags into two ciphertexts reduced the input payload by a factor of 3.5 while retaining both server lookups.
+        </p>
+        <p>
+          The run used <code>tfhe-rs 1.4.3</code> with <code>V1_0_PARAM_MESSAGE_1_CARRY_3_KS_PBS_GAUSSIAN_2M128</code>, LWE dimension 906 and polynomial size 2,048. The library reports an estimated security level of at least 128 bits under the Lattice Estimator. The separate per-PBS failure estimate is <code>log2_p_fail = -128.07</code>.
+        </p>
+        <p>
+          A <strong>macOS deny-default</strong> sandbox enforced local process and file separation. The worker could open neither <code>client.key</code> nor <code>pending.bin</code>. A scan of permitted server files found no match for the client key or either checked 1,024-byte slice. Repeated encryption of the same input under the same key produced different payloads. Those checks do not prove IND-CPA. The static ROBDD proof covers the encoded Boolean circuit. It provides no remote execution attestation or zero-knowledge proof of encrypted execution.
+        </p>
+
+        <h2>6. Run both proofs from one file</h2>
+        <p>
+          Download the <a href="/tr-2026-06/stateborn_tr06_applied_verify.c" download>ISO C11 verifier</a> and run the following commands in its directory. Use <code>./tr06_verify --witnesses</code> to include the concrete Thumb counterexamples.
+        </p>
+        <pre><code>cc -std=c11 -O3 -Wall -Wextra -Werror stateborn_tr06_applied_verify.c -o tr06_verify
+./tr06_verify</code></pre>
+        <p>
+          Look for <code>Stateborn-TR-2026-06-Rev1.0</code> and <code>PASS</code>. The verifier checks the embedded artifacts and the formal results. It does not rerun the dataset or TFHE measurements. In the <a href="https://github.com/StatebornLabs/statebornlabs.github.io">companion repository</a>, <code>make verify</code> and <code>make verify-gpr</code> check the manifest and build both TR-2026-05 (Rev 1.1.2) and TR-2026-06 (Rev 1.0).
+        </p>
+        <p>
+          The audited AArch64 and x86_64 verifier builds with <code>-O3 -mgeneral-regs-only</code> contained 0 floating-point and 0 SIMD instructions, including NEON and SSE. This finding covers the compiled verifier code. Default optimization may use vector registers. It makes no claim about system libraries or TFHE code.
+        </p>
+        <ul>
+          <li><a href="/tr-2026-06/stateborn_tr06_applied_verify.c">Verifier source</a> &middot; SHA-256 <code>bb6f3e76b0c91d3a1f000570678e38595fcc80405fcb98bbda24937194984aaf</code></li>
+          <li><a href="/tr-2026-06/public_tr06_verified_summary.json">Verified summary and experimental results</a> &middot; SHA-256 <code>02c708d78429a69878a8dcd4f4b87416027633190287d455989f2013fb20a7f5</code></li>
+          <li><a href="/SHA256SUMS.txt">Companion repository manifest</a> &middot; Includes both verifier sources and summaries</li>
+        </ul>
+
+        <div class="doc-cta-box">
+          <strong>Independent evaluation</strong><br>
+          Compare a firmware deadline or a review policy against the full input domain.<br>
+          <a class="doc-cta-btn" href="https://statebornlabs.com/?brief=TR-2026-06#contact-form">Request an offline evaluation &rarr;</a>
+          <div class="doc-sibling-nav">
+            Companion releases &middot;
+            <a href="https://statebornlabs.com/tr-2026-02/">TR-2026-02 (Rev 1.4)</a> &middot;
+            <a href="https://statebornlabs.com/tr-2026-03/">TR-2026-03 (Rev 1.3)</a> &middot;
+            <a href="https://statebornlabs.com/tr-2026-04/">TR-2026-04 (Rev 1.0)</a> &middot;
+            <a href="https://statebornlabs.com/tr-2026-05/">TR-2026-05 (Rev 1.1.2)</a>
+          </div>
+        </div>
+      </article>
+
+      <footer class="site-footer">
+        <div class="footer-entity">&copy; 2026 Stateborn Labs Inc. &middot; Texas Corporation</div>
+        <div class="footer-meta">Registered Office: 5900 Balcones Drive, Suite 100, Austin, TX 78731 &middot; <a href="mailto:contact@statebornlabs.com">contact@statebornlabs.com</a></div>
+        <div class="footer-ip">Published R&amp;D release summaries are provided for technical evaluation. Commercial IP licensing, standalone evaluation trials, and joint R&amp;D engagements are governed by written agreement. Internal synthesis engines and training architectures remain confidential proprietary trade secrets of Stateborn Labs Inc. and its licensors.</div>
+      </footer>
+    </main>
+  </body>
+</html>

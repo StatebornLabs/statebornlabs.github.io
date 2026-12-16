@@ -4,7 +4,7 @@
   </a>
 </p>
 
-# Stateborn Labs Inc. — Public Reference Verifier & Technical Release Index
+# Stateborn Labs Inc. — Public Reference Verifiers & Technical Release Index
 
 Official public verification repository and reference source for local verification accompanying published **Stateborn Labs Inc.** Autonomous R&D Technical Releases.
 
@@ -15,23 +15,47 @@ Official public verification repository and reference source for local verificat
 
 ---
 
-## Run the TR-2026-05 reference verifier (Rev 1.1.2)
+## Verify both releases
 
-The standalone ISO C11 verifier checks a public circuit and a finite-state event model. It requires no board access or private campaign data. `make verify` checks the 14 files in `SHA256SUMS.txt` with `sha256sum` or `shasum -a 256`, compiles a fresh binary and runs it. Git pins text files to LF even with `core.autocrlf=true`.
+Run these targets from the repository root. Each checks [SHA256SUMS.txt](./SHA256SUMS.txt) using `sha256sum` or `shasum -a 256`, compiles fresh binaries and runs both verifiers. Git pins text files to LF even with `core.autocrlf=true`.
 
 ```sh
 make verify
-```
-
-On `AArch64` and `x86_64`, use GCC or Clang with `-mgeneral-regs-only` to restrict the verifier to general-purpose registers.
-
-```sh
 make verify-gpr
 ```
 
+On AArch64 and x86_64 the second target uses `-mgeneral-regs-only`. The audited verifier code for both reports contained **0 floating-point and 0 SIMD instructions** under that flag. Default optimization may emit vector instructions. The audit excludes system libraries.
+
+## TR-2026-06 (Rev 1.0) · Applied proofs
+
+[Read the technical brief](./tr-2026-06/index.html) · [Download the C11 source](./tr-2026-06/stateborn_tr06_applied_verify.c) · [Inspect the JSON summary](./tr-2026-06/public_tr06_verified_summary.json)
+
+The verifier is a single ISO C11 file with no external dependencies. To run it directly from the repository root, use
+
+```sh
+cc -std=c11 -O3 -Wall -Wextra -Werror tr-2026-06/stateborn_tr06_applied_verify.c -o tr06_verify
+./tr06_verify
+./tr06_verify --witnesses
+```
+
+A successful run exits with code 0 and prints a JSON object with `public_verifier` set to `Stateborn-TR-2026-06-Rev1.0` and `status` set to `PASS`. The optional flag includes all 864 machine-code mutation verdicts and each concrete violation witness.
+
+- **ECG firmware.** The verifier decodes the 108-byte ARMv6-M Thumb routine, covers all 4,294,967,296 input and memory combinations and checks all 26 next-state and output bits against the 2,106-gate `SB_LUT4` export. Nine cycle classes span 31 to 46 cycles under the zero-wait ISA model. The scalar interpreter replays the worst case. Of 864 single-bit edits, 388 yield replayable violations, 432 fail decoding or control-flow checks and 44 satisfy the contract. Each of 26 targeted output-gate faults produces a mismatch.
+- **Cytology rule.** Across all 128 encoded inputs, the two-gate network implements the symbolic rules. All seven flags can affect the decision and adding one never revokes review. The proof graph shares 39 reachable nonterminals. The verifier rejects 32/32 truth-table edits, including 15 that preserve monotonicity. The trained linear baseline differs on 14 inputs. None of the 6,435 positive integer weight vectors with sum <= 15 admits a matching lookup on that sum. Weights `[1,1,2,2,5,5,5]` and threshold 15 work with the wider sum range of 0 to 21.
+- **Scope.** The separate held-out dataset evaluations, STM32L011x3/4 datasheet power estimates and TFHE timings are reported in the summary. The verifier does not reproduce these experiments. The 4-second timer records loss of detection. The review flag is for retrospective research. Neither result establishes clinical clearance. The static circuit proof and local macOS deny-default sandbox checks provide no remote execution attestation.
+
+| Rev 1.0 artifact | SHA-256 |
+| --- | --- |
+| `stateborn_tr06_applied_verify.c` | `bb6f3e76b0c91d3a1f000570678e38595fcc80405fcb98bbda24937194984aaf` |
+| `public_tr06_verified_summary.json` | `02c708d78429a69878a8dcd4f4b87416027633190287d455989f2013fb20a7f5` |
+
+## TR-2026-05 (Rev 1.1.2) · Reference fixture
+
+The standalone verifier checks a public circuit and a finite-state event model. It requires no board access or private campaign data. The [Rev 1.1.2 archive](https://github.com/StatebornLabs/statebornlabs.github.io/tree/tr-2026-05-v1.1.2) preserves the original 14-file manifest.
+
 The ISO C11 source uses no floating-point types or operations. Disassembly of the audited ARMv7-A (23,391 instructions) and AArch64 (8,209 instructions) trial binaries showed 0 floating-point instructions.
 
-Both public verifier builds with `-mgeneral-regs-only` had **0 FP and 0 SIMD instructions** (including NEON and SSE). Apple Clang 21.0.0 at `-O3 -mgeneral-regs-only` produced **1,300 pure-GPR AArch64 instructions** in `__text` (1,312 total including 12 linker stub instructions). A default `x86_64 -O3` build may use SSE `xmm` moves for struct or array initialization and vectorize integer comparisons.
+Both TR-2026-05 verifier builds with `-mgeneral-regs-only` had **0 FP and 0 SIMD instructions** (including NEON and SSE). Apple Clang 21.0.0 at `-O3 -mgeneral-regs-only` produced **1,300 pure-GPR AArch64 instructions** in `__text` (1,312 total including 12 linker stub instructions). A default `x86_64 -O3` build may use SSE `xmm` moves for struct or array initialization and vectorize integer comparisons.
 
 To compile the default build directly on a POSIX host, run
 
@@ -68,6 +92,14 @@ cc -std=c11 -O3 -Wall -Wextra -Werror tr-2026-05/stateborn_tr05_collar_verify.c 
    The 32,768 hardware evaluations comprised 16,384 Cyclone V SE M10K overlay steps across 16 hot-swapped upgrades (>= 64 distinct H[7] states across all 32/32 bit lanes) and 16,384 native ARMv7-A W^X calls across 16 code upgrades (0 ARM reference-emulator mismatches).
 
    The 64-bit Cortex-A76 sink counted 0/16 tainted ABA commits and completed 16/16 fresh jobs. Median `WITHDRAW -> J2_COMMITTED` latency was 30.15 ms at the sink and 58.00 ms across chips. With the 32-gate Boolean continuity ratchet, the sink accepted 0/16 static-HMAC-key clones with bilateral ratchet state uncompromised.
+
+5. **Release 05 · TR-2026-06 (Rev 1.0) · Exhaustive Proofs for a 108-Byte ECG Routine and an Encrypted Cytology Review Flag**
+
+   [Canonical brief](https://statebornlabs.com/tr-2026-06/) · [Verified summary](./tr-2026-06/public_tr06_verified_summary.json)
+
+   The zero-wait emulator reached 44 cycles on 16,900,000 held-out MIT-BIH samples. The verified bound is 46 cycles against a budget of 88. The marker detected 59,087 / 59,223 reference beats with 4,002 extra pulses (F1 0.9662). The 45.5 µW estimate uses typical datasheet currents with ideal sleep at 32 kHz. The STM32L011x3/4 model uses typical 3 V Flash-on currents and excludes analog, ADC, oscillator startup and board peripherals. Board power was not measured.
+
+   Each of four TFHE models produced 114/114 outputs matching its own plaintext results on held-out WDBC cases. Median server evaluation took 33.74 ms for LUT4 and 34.29 ms with packed inputs. The trained linear baseline took 16.88 ms and agreed with LUT4 on the holdout. CART took 51.30 ms and flagged one more malignant case.
 
 ---
 

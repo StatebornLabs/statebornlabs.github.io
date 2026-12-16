@@ -4,13 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#000000">
-    <title>Stateborn Labs Inc. | Public Reference Verifier &amp; Technical Release Index</title>
+    <title>Stateborn Labs Inc. | Public Reference Verifiers &amp; Technical Release Index</title>
     <meta name="description" content="Public zero-dependency ISO C11 reference source for local verification, SHA-256 artifact manifests, and canonical technical release index for Stateborn Labs Inc. (statebornlabs.com).">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://statebornlabs.github.io/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Stateborn Labs Inc.">
-    <meta property="og:title" content="Stateborn Labs Inc. | Public Reference Verifier &amp; Technical Release Index">
+    <meta property="og:title" content="Stateborn Labs Inc. | Public Reference Verifiers &amp; Technical Release Index">
     <meta property="og:description" content="Public zero-dependency ISO C11 reference source for local verification, SHA-256 artifact manifests, and canonical technical release index for Stateborn Labs Inc. (statebornlabs.com).">
     <meta property="og:url" content="https://statebornlabs.github.io/">
     <meta property="og:image" content="https://statebornlabs.github.io/assets/stateborn-og.png">
@@ -19,7 +19,7 @@
     <meta property="og:image:height" content="640">
     <meta property="og:image:alt" content="Stateborn Labs Inc. emblem on obsidian black">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Stateborn Labs Inc. | Public Reference Verifier &amp; Technical Release Index">
+    <meta name="twitter:title" content="Stateborn Labs Inc. | Public Reference Verifiers &amp; Technical Release Index">
     <meta name="twitter:description" content="Public zero-dependency ISO C11 reference source for local verification, SHA-256 artifact manifests, and canonical technical release index for Stateborn Labs Inc.">
     <meta name="twitter:image" content="https://statebornlabs.github.io/assets/stateborn-og.png">
     <meta name="twitter:image:alt" content="Stateborn Labs Inc. emblem on obsidian black">
@@ -97,6 +97,7 @@
         border: 1px solid #2a2a2a;
         background: #050505;
       }
+      main { overflow-wrap: anywhere; }
       .release-item strong { color: #fff; display: block; margin-bottom: 6px; }
       .meta { font-size: 11px; color: #8c8c8c; margin-top: 32px; padding-top: 16px; border-top: 1px solid #242424; }
     </style>
@@ -127,8 +128,12 @@
           "programmingLanguage": "ISO C11",
           "url": "https://statebornlabs.github.io/",
           "codeRepository": "https://github.com/StatebornLabs/statebornlabs.github.io",
-          "author": { "@id": "https://statebornlabs.com/#organization" },
-          "subjectOf": { "@id": "https://statebornlabs.com/tr-2026-05/#article" },
+          "author": {
+            "@id": "https://statebornlabs.com/#organization"
+          },
+          "subjectOf": {
+            "@id": "https://statebornlabs.com/tr-2026-05/#article"
+          },
           "encoding": {
             "@type": "MediaObject",
             "contentUrl": "https://statebornlabs.github.io/tr-2026-05/stateborn_tr05_collar_verify.c",
@@ -142,13 +147,83 @@
           "name": "TR-2026-05 hardware campaign summary",
           "description": "Lab-reported ARM and FPGA aggregate results and 64 blinded commitments.",
           "version": "1.1.2",
-          "creator": { "@id": "https://statebornlabs.com/#organization" },
-          "subjectOf": { "@id": "https://statebornlabs.com/tr-2026-05/#article" },
+          "creator": {
+            "@id": "https://statebornlabs.com/#organization"
+          },
+          "subjectOf": {
+            "@id": "https://statebornlabs.com/tr-2026-05/#article"
+          },
           "distribution": {
             "@type": "DataDownload",
             "contentUrl": "https://statebornlabs.github.io/tr-2026-05/public_tr05_verified_summary.json",
             "encodingFormat": "application/json",
             "sha256": "e9ecda75a1a5f09782f5971d14dd1cc0c00a439058fd08ba00f9f06f87a4b476"
+          }
+        },
+        {
+          "@type": "TechArticle",
+          "@id": "https://statebornlabs.com/tr-2026-06/#article",
+          "headline": "TR-2026-06 (Rev 1.0) | Exhaustive Proofs for a 108-Byte ECG Routine and an Encrypted Cytology Review Flag",
+          "description": "TR-2026-06 (Rev 1.0) checks all 4,294,967,296 input and state combinations of a Thumb routine and all 128 flag patterns of a two-gate cytology circuit. Download the standalone C11 verifier.",
+          "version": "1.0",
+          "datePublished": "2026-12-16",
+          "dateModified": "2026-12-16",
+          "url": "https://statebornlabs.com/tr-2026-06/",
+          "mainEntityOfPage": "https://statebornlabs.com/tr-2026-06/",
+          "author": {
+            "@id": "https://statebornlabs.com/#organization"
+          },
+          "publisher": {
+            "@id": "https://statebornlabs.com/#organization"
+          },
+          "mentions": [
+            {
+              "@id": "https://statebornlabs.github.io/#tr06-c11"
+            },
+            {
+              "@id": "https://statebornlabs.github.io/#tr06-summary"
+            }
+          ]
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "@id": "https://statebornlabs.github.io/#tr06-c11",
+          "name": "TR-2026-06 (Rev 1.0) ISO C11 applied verifier",
+          "identifier": "Stateborn-TR-2026-06-Rev1.0",
+          "version": "1.0",
+          "programmingLanguage": "ISO C11",
+          "url": "https://statebornlabs.github.io/tr-2026-06/",
+          "codeRepository": "https://github.com/StatebornLabs/statebornlabs.github.io",
+          "author": {
+            "@id": "https://statebornlabs.com/#organization"
+          },
+          "subjectOf": {
+            "@id": "https://statebornlabs.com/tr-2026-06/#article"
+          },
+          "encoding": {
+            "@type": "MediaObject",
+            "contentUrl": "https://statebornlabs.github.io/tr-2026-06/stateborn_tr06_applied_verify.c",
+            "encodingFormat": "text/x-c",
+            "sha256": "bb6f3e76b0c91d3a1f000570678e38595fcc80405fcb98bbda24937194984aaf"
+          }
+        },
+        {
+          "@type": "Dataset",
+          "@id": "https://statebornlabs.github.io/#tr06-summary",
+          "name": "TR-2026-06 (Rev 1.0) applied proofs and experimental results",
+          "version": "1.0",
+          "description": "Static proofs, retrospective ECG and cytology results, and TFHE measurements.",
+          "creator": {
+            "@id": "https://statebornlabs.com/#organization"
+          },
+          "subjectOf": {
+            "@id": "https://statebornlabs.com/tr-2026-06/#article"
+          },
+          "distribution": {
+            "@type": "DataDownload",
+            "contentUrl": "https://statebornlabs.github.io/tr-2026-06/public_tr06_verified_summary.json",
+            "encodingFormat": "application/json",
+            "sha256": "02c708d78429a69878a8dcd4f4b87416027633190287d455989f2013fb20a7f5"
           }
         }
       ]
@@ -159,12 +234,33 @@
     <main>
       <a href="https://statebornlabs.com/" style="border-bottom: none;"><img class="brand-mark" src="/assets/stateborn-logo.png" width="148" height="148" alt="Stateborn Labs Inc."></a>
       <div class="kicker">Stateborn Labs Inc. &middot; Public Verification Companion</div>
-      <h1>Public Reference Verifier &amp; Technical Release Index</h1>
+      <h1>Public Reference Verifiers &amp; Technical Release Index</h1>
       <p>
         This companion repository hosts public zero-dependency ISO C11 reference source for local verification and blinded SHA-256 campaign manifests accompanying the full technical briefs published on <a href="https://statebornlabs.com/">statebornlabs.com</a> (machine-readable architecture index: <a href="https://statebornlabs.com/llms.txt">statebornlabs.com/llms.txt</a>).
       </p>
 
-      <h2>1. Local C11 Quick Verification (TR-2026-05 Rev 1.1.2)</h2>
+      <h2>1. Verify both releases locally</h2>
+      <p>
+        Clone the <a href="https://github.com/StatebornLabs/statebornlabs.github.io">verification repository</a>. Each target checks <a href="/SHA256SUMS.txt">SHA256SUMS.txt</a> first and builds fresh binaries for both releases.
+      </p>
+      <pre>git clone https://github.com/StatebornLabs/statebornlabs.github.io.git
+cd statebornlabs.github.io
+make verify
+make verify-gpr</pre>
+      <p>
+        The audited AArch64 and x86_64 verifier builds with <code>-mgeneral-regs-only</code> contained 0 floating-point and 0 SIMD instructions. This applies to the compiled verifier code. Default optimization can emit vector instructions.
+      </p>
+      <h2>2. Applied proofs &middot; TR-2026-06 (Rev 1.0)</h2>
+      <p>
+        A single ISO C11 file decodes the 108-byte ARMv6-M Thumb ECG routine, computes all nine cycle classes across 4,294,967,296 combinations, and replays the 46-cycle worst case. It also checks the two-gate cytology circuit on 128 inputs and rejects all 32 single-bit truth-table mutations. Dataset scores and TFHE timings come from separate experiments.
+      </p>
+      <p class="artifact-links">
+        <a href="/tr-2026-06/">Read the technical brief</a>
+        <a href="/tr-2026-06/stateborn_tr06_applied_verify.c">C11 verifier</a>
+        <a href="/tr-2026-06/public_tr06_verified_summary.json">Verified summary</a>
+      </p>
+
+      <h2>3. Hardware collar &middot; TR-2026-05 (Rev 1.1.2)</h2>
       <p>
         The standalone fixture verifies a disclosed non-proprietary public <code>64</code>-gate circuit across all <code>65,536 (2<sup>16</sup>)</code> input states and checks the three-authority <code>ABA</code> reference event model locally without board control or commitment opening. Comparing the <code>35</code>-state / <code>280</code>-transition reference model against <code>Begin-Only</code>, <code>Presence-Endpoint</code>, permanent mid-job <code>Stop-All Latch</code>, and <code>Stateborn Continuous-Interval</code> rules yields <code>26/280</code>, <code>7/280</code>, <code>28/560</code> (<code>70</code> reachable paired states), and <code>0/280</code> event-output disagreements.
       </p>
@@ -172,26 +268,22 @@
         The ISO C11 source uses no floating-point types or operations. Disassembly of the audited ARMv7-A (23,391 instructions) and AArch64 (8,209 instructions) trial binaries showed 0 floating-point instructions.
       </p>
       <p>
-        Run <code>make verify-gpr</code> with GCC or Clang on <code>AArch64</code> or <code>x86_64</code>. Both verifier builds audited with <code>-mgeneral-regs-only</code> had 0 FP and 0 SIMD instructions (including NEON and SSE). A default <code>x86_64 -O3</code> build may use SSE <code>xmm</code> moves for struct or array initialization and vectorize integer comparisons.
+        The <a href="https://github.com/StatebornLabs/statebornlabs.github.io/tree/tr-2026-05-v1.1.2">Rev 1.1.2 archive</a> preserves the original TR-2026-05 verifier and its 14-file manifest.
       </p>
-      <p>
-        Clone the <a href="https://github.com/StatebornLabs/statebornlabs.github.io/tree/tr-2026-05-v1.1.2">Rev 1.1.2 source</a> and run both builds. Each target checks the 14-file SHA-256 manifest first.
-      </p>
-      <pre>git clone --branch tr-2026-05-v1.1.2 https://github.com/StatebornLabs/statebornlabs.github.io.git
-cd statebornlabs.github.io
-make verify
-make verify-gpr</pre>
       <p class="artifact-links">
-        <span>Direct files:</span>
         <a href="/tr-2026-05/stateborn_tr05_collar_verify.c" title="tr-2026-05/stateborn_tr05_collar_verify.c">C11 verifier</a>
         <span>&middot;</span>
         <a href="/tr-2026-05/public_tr05_verified_summary.json" title="tr-2026-05/public_tr05_verified_summary.json">Campaign summary</a>
-        <span>&middot;</span>
-        <a href="/SHA256SUMS.txt" title="SHA256SUMS.txt">SHA256SUMS.txt</a>
       </p>
 
-      <h2>2. Canonical Technical Releases on statebornlabs.com</h2>
+      <h2>4. Canonical Technical Releases on statebornlabs.com</h2>
       <div class="release-list">
+        <div class="release-item">
+          <strong>Release 05 &middot; TR-2026-06 (Rev 1.0) &middot; Exhaustive Proofs for a 108-Byte ECG Routine and an Encrypted Cytology Review Flag</strong>
+          <p>The 108-byte ECG routine met the 88-cycle deadline under the zero-wait ARMv6-M timing model. Its 26 output and state bits matched a 2,106-gate circuit. In a separate TFHE experiment, encrypted results matched plaintext on 114/114 cases per model. The LUT4 and trained linear models agreed on those cases yet differed on 14 of 128 possible inputs.</p>
+          <a href="https://statebornlabs.com/tr-2026-06/">Read Canonical Release TR-2026-06 on statebornlabs.com &rarr;</a>
+        </div>
+
         <div class="release-item">
           <strong>Release 04 &middot; TR-2026-05 (Rev 1.1.2) &mdash; Zero-Transcript Silicon Governance</strong>
           <p>On a 100 MHz, 28 nm Cyclone V SE, the 65,536-state ROBDD proof for FPGA overlays and static opcode checks for the OS-enforced ARMv7-A W^X arena admitted 32/32 lawful upgrades and rejected 32/32 single-edit violations before activation. The spot-fuzzer missed 16/16 LUT4 violations.</p>
