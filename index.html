@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#000000">
+    <title>Stateborn Labs Inc. | Open Reference Verifiers &amp; Cryptographic Release Index</title>
+    <meta name="description" content="Open zero-dependency ISO C11 verification harnesses, SHA-256 artifact manifests, and canonical technical release index for Stateborn Labs Inc. (statebornlabs.com).">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://statebornlabs.github.io/">
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: #000;
+        color: #e8e8e8;
+        font-family: Consolas, "SF Mono", "Courier New", monospace;
+        font-size: 13px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      main {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 36px 24px 64px;
+      }
+      .kicker {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #9e9e9e;
+      }
+      h1 {
+        margin: 8px 0 14px;
+        font-size: 19px;
+        color: #fff;
+        line-height: 1.35;
+      }
+      h2 {
+        margin: 30px 0 12px;
+        padding-top: 18px;
+        border-top: 1px solid #242424;
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #fff;
+      }
+      p { margin: 0 0 14px; color: #c8c8c8; }
+      a { color: #fff; text-decoration: none; border-bottom: 1px solid #666; }
+      a:hover { border-color: #fff; }
+      pre {
+        margin: 12px 0 18px;
+        padding: 14px 16px;
+        background: #080808;
+        border: 1px solid #2a2a2a;
+        overflow-x: auto;
+        font-size: 12px;
+        color: #f0f0f0;
+      }
+      .release-list {
+        display: grid;
+        gap: 14px;
+        margin: 14px 0 22px;
+      }
+      .release-item {
+        padding: 16px 18px;
+        border: 1px solid #2a2a2a;
+        background: #050505;
+      }
+      .release-item strong { color: #fff; display: block; margin-bottom: 6px; }
+      .meta { font-size: 11px; color: #8c8c8c; margin-top: 32px; padding-top: 16px; border-top: 1px solid #242424; }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "Stateborn Labs Public Reference Verifiers",
+      "programmingLanguage": "ISO C11",
+      "codeRepository": "https://github.com/statebornlabs/statebornlabs.github.io",
+      "url": "https://statebornlabs.github.io/",
+      "author": {
+        "@type": "Organization",
+        "name": "Stateborn Labs Inc.",
+        "url": "https://statebornlabs.com/",
+        "sameAs": [
+          "https://statebornlabs.com/",
+          "https://github.com/statebornlabs"
+        ]
+      }
+    }
+    </script>
+  </head>
+  <body>
+    <main>
+      <div class="kicker">Stateborn Labs Inc. &middot; Open Verification Companion</div>
+      <h1>Public Reference Verifiers &amp; Canonical Release Index</h1>
+      <p>
+        This repository hosts zero-dependency ISO C11 reference self-tests and blinded SHA-256 campaign manifests accompanying the full technical briefs published on <a href="https://statebornlabs.com/">statebornlabs.com</a> (machine-readable architecture index: <a href="https://statebornlabs.com/llms.txt">statebornlabs.com/llms.txt</a>).
+      </p>
+
+      <h2>1. Local C11 Quick Verification (TR-2026-05 Rev 1.1)</h2>
+      <p>
+        Clone the repository on any POSIX <code>AArch64</code> or <code>x86_64</code> workstation and execute the standalone <code>2<sup>16</sup></code> ROBDD gate-collar and 35-state / 280-transition <code>ABA</code> continuous-interval self-test (<code>0</code> floating-point instructions; add <code>-mgeneral-regs-only</code> on <code>AArch64</code> for <code>0</code> SIMD/vector instructions):
+      </p>
+      <pre>git clone https://github.com/statebornlabs/statebornlabs.github.io.git
+cd statebornlabs.github.io
+make verify</pre>
+      <p>
+        Direct files: <a href="/tr-2026-05/stateborn_tr05_collar_verify.c">stateborn_tr05_collar_verify.c</a> &nbsp;|&nbsp; <a href="/tr-2026-05/public_tr05_verified_summary.json">public_tr05_verified_summary.json</a> &nbsp;|&nbsp; <a href="/SHA256SUMS.txt">SHA256SUMS.txt</a>
+      </p>
+
+      <h2>2. Canonical Technical Releases on statebornlabs.com</h2>
+      <div class="release-list">
+        <div class="release-item">
+          <strong>Release 04 &middot; TR-2026-05 (Rev 1.1) &mdash; Zero-Transcript Silicon Governance</strong>
+          <p>Domain-routed ISO C11 2<sup>16</sup> (65,536-state) ROBDD and ARMv7-A W^X replacement collar on 100.000 MHz 28 nm Cyclone V SE (32/32 lawful upgrades admitted, 32/32 single-edit violations rejected pre-activation vs 16/16 spot-fuzzer escapes) paired with cross-chip continuous-interval authority and 32-gate discrete Boolean continuity on 64-bit Cortex-A76.</p>
+          <a href="https://statebornlabs.com/tr-2026-05/">Read Canonical Release TR-2026-05 on statebornlabs.com &rarr;</a>
+        </div>
+
+        <div class="release-item">
+          <strong>Release 03 &middot; TR-2026-04 &mdash; Dual-ISA Machine Code, Post-Bitstream 2<sup>32</sup> FPGA Proofs &amp; 130 nm SG13G2 Silicon</strong>
+          <p>Zero-load pure-register ARM kernels and single-blob AArch64 + ARMv7-A payloads (up to 10.43&times; paired 32-round tag speedup, 0.01403&times; Cortex-A76 VDD_CORE EDP), unpacked Lattice iCE40UP5K bitstreams proven UNSAT over 2<sup>32</sup> inputs, and direct 130 nm IHP SG13G2 CMOS synthesis (-48.06% cell area vs naive LUT6 lowering).</p>
+          <a href="https://statebornlabs.com/tr-2026-04/">Read Canonical Release TR-2026-04 on statebornlabs.com &rarr;</a>
+        </div>
+
+        <div class="release-item">
+          <strong>Release 02 &middot; TR-2026-03 &mdash; Zero-DSP 28 nm Silicon Synthesis &amp; On-Die Timing-Cliff Evolution</strong>
+          <p>Exhaustively verified 65,536-state 28 nm Cyclone V 16-bit complex IQ squared-Euclidean distance LUT6 synthesis (0/87 DSP blocks, +16.46% to +31.01% higher implied Fmax across all four 1.1 V timing models) paired with live 78.125 ps on-die PLL hardware evolution.</p>
+          <a href="https://statebornlabs.com/tr-2026-03/">Read Canonical Release TR-2026-03 on statebornlabs.com &rarr;</a>
+        </div>
+
+        <div class="release-item">
+          <strong>Release 01 &middot; TR-2026-02 (Rev 1.4) &mdash; Pure-Integer Orbital Conjunction Screening &amp; Live LEO Silicon Replay</strong>
+          <p>Static 17.34 KiB zero-float ANSI C99 flight lookup table at Pc &gt;= 3 &times; 10<sup>-7</sup> (-15.79% held-out ESA false alerts, McNemar p = 0.0107; p = 0.0041 vs Float HistGBDT) paired with a Dec 2026 public LEO feed replay matching 35/35 256-bit terminal states bit-for-bit on 100 MHz 28 nm Cyclone V SE silicon.</p>
+          <a href="https://statebornlabs.com/tr-2026-02/">Read Canonical Release TR-2026-02 on statebornlabs.com &rarr;</a>
+        </div>
+      </div>
+
+      <div class="meta">
+        &copy; 2026 <a href="https://statebornlabs.com/">Stateborn Labs Inc.</a> &middot; Texas Corporation &middot; 5900 Balcones Drive, Suite 100, Austin, TX 78731 &middot; <a href="https://statebornlabs.com/#contact-form">Commercial &amp; Evaluation Inquiries</a>
+      </div>
+    </main>
+  </body>
+</html>

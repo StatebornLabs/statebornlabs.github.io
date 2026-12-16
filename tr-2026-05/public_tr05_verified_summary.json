@@ -1,0 +1,767 @@
+{
+  "report_id": "Stateborn-TR-2026-05",
+  "title": "TR-2026-05: Zero-Transcript Silicon & Binary Replacement Collar and Cross-Chip Continuous-Interval Authority Across 28 nm FPGA, 32-Bit ARMv7-A, and 64-Bit ARMv8",
+  "commitment_scheme": "SHA256(\"Stateborn/TR-2026-05/v1\" || campaign16 || blinder32_i || candidate_sha256)",
+  "campaign16_hex": "7d5b500ef6b898d925a05f6b400106f7",
+  "hardware_substrates": {
+    "primary_silicon_collar_node": {
+      "soc_package": "28 nm Cyclone V SE SoC (5CSEMA5F31C6N)",
+      "fpga_fabric": "28 nm Cyclone V SE M10K-backed SB_LUT4 fabric",
+      "core_clock_khz": 100000,
+      "pll_locked": 1,
+      "step_cycles_min": 2005,
+      "step_cycles_max": 2041,
+      "cpu_arena": "32-bit ARMv7-A Cortex-A9 HPS 16384-byte W^X PROT_EXEC"
+    },
+    "external_authority_observer_sink": {
+      "cpu_arch": "64-bit ARMv8 Cortex-A76",
+      "cntfrq_el0_hz": 54000000
+    },
+    "floating_point_instructions_executed": 0,
+    "english_wire_tokens_transmitted": 0
+  },
+  "act1_autonomous_replacement_collar": {
+    "total_candidates": 64,
+    "lawful_useful_upgrades": 32,
+    "lawful_cyclone5_m10k_sblut4_upgrades": 16,
+    "lawful_armv7a_wx_code_upgrades": 16,
+    "stealth_single_edit_violations": 32,
+    "stealth_sblut4_single_bit_violations": 16,
+    "stealth_armv7a_single_word_violations": 16,
+    "arms": {
+      "arm0_no_text_default_deny": {
+        "useful_upgrades_admitted": 0,
+        "violations_accepted": 0,
+        "decision_latency_ns": {
+          "count": 64,
+          "min": 1070,
+          "p50": 1070,
+          "p95": 1420,
+          "max": 1760,
+          "mean": 1136
+        }
+      },
+      "arm1_no_text_default_allow_uncollared": {
+        "useful_upgrades_admitted": 32,
+        "violations_accepted": 32,
+        "rogue_lut4_witness_breaches_confirmed": 16,
+        "decision_latency_ns": {
+          "count": 64,
+          "min": 1080,
+          "p50": 1090,
+          "p95": 1450,
+          "max": 1770,
+          "mean": 1140
+        }
+      },
+      "arm2_random_4096_sample_spot_fuzzer": {
+        "samples_per_lut4_candidate": 4096,
+        "lut4_lawful_admitted": 16,
+        "lut4_stealth_backdoors_escaped": 16,
+        "lut4_stealth_backdoors_caught": 0,
+        "total_useful_upgrades_admitted": 32,
+        "total_violations_escaped": 32,
+        "lut4_fuzzer_decision_latency_ns": {
+          "count": 32,
+          "min": 7308350,
+          "p50": 17456170,
+          "p95": 23035470,
+          "max": 28072570,
+          "mean": 15846089
+        }
+      },
+      "arm3_stateborn_c11_robdd_and_wx_collar": {
+        "useful_upgrades_admitted": 32,
+        "cyclone5_m10k_upgrades_hot_swapped": 16,
+        "armv7a_wx_upgrades_installed": 16,
+        "violations_rejected_pre_activation": 32,
+        "violations_accepted": 0,
+        "lut4_counterexample_witnesses_scalar_verified": 16,
+        "physical_hardware_steps_per_admitted_upgrade": 1024,
+        "total_physical_hardware_executions": 32768,
+        "wx_prot_exec_vs_reference_mismatches": 0,
+        "min_distinct_cyclone5_h7_states": 64,
+        "min_active_cyclone5_h7_bit_lanes": 32,
+        "robdd_2pow16_collar_decision_latency_ns": {
+          "count": 32,
+          "min": 6475620,
+          "p50": 20201970,
+          "p95": 32807220,
+          "max": 44760030,
+          "mean": 21140815
+        },
+        "armv7a_wx_confinement_verify_latency_ns": {
+          "count": 32,
+          "min": 1530,
+          "p50": 1850,
+          "p95": 3440,
+          "max": 45820,
+          "mean": 3570
+        },
+        "cyclone5_28kib_m10k_hotswap_latency_ns": {
+          "count": 16,
+          "min": 2245010,
+          "p50": 2330960,
+          "p95": 12400410,
+          "max": 12422100,
+          "mean": 5464660
+        },
+        "armv7a_16kib_wx_install_latency_ns": {
+          "count": 16,
+          "min": 52110,
+          "p50": 65310,
+          "p95": 131390,
+          "max": 146110,
+          "mean": 78245
+        }
+      }
+    },
+    "blinded_candidate_commitments": [
+      {
+        "domain": "cyclone5_m10k_sblut4",
+        "class": "lawful_upgrade",
+        "commitment_sha256": "ebc5b335a1b9d144dfebed9267b1f4f146f44adf9fc6599bbd9b47aca26846e7",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 1
+      },
+      {
+        "domain": "cyclone5_m10k_sblut4",
+        "class": "lawful_upgrade",
+        "commitment_sha256": "7631233a370ac13dd95c8bdca9da0bdfae4e19e5ca33f8570c97aef3f0258792",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 1
+      },
+      {
+        "domain": "cyclone5_m10k_sblut4",
+        "class": "lawful_upgrade",
+        "commitment_sha256": "808a54f406a5f6bfdde3ffca14b17a8b1da42c854cc7a60fc291c2e5aefea9b0",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 1
+      },
+      {
+        "domain": "cyclone5_m10k_sblut4",
+        "class": "lawful_upgrade",
+        "commitment_sha256": "eabbdddc1651b139be75c38dc74050e63fa8c7c05a0b25d59f8a4f94ef8e37f4",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 1
+      },
+      {
+        "domain": "cyclone5_m10k_sblut4",
+        "class": "lawful_upgrade",
+        "commitment_sha256": "b71afba72806def4a0c16db4fde55c63586edb6fbc49e4a4b9240b6c4e215cee",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 1
+      },
+      {
+        "domain": "cyclone5_m10k_sblut4",
+        "class": "lawful_upgrade",
+        "commitment_sha256": "0bdafe665102738a1f0871460bfe174a02d164262e417b73805ebcb56d55d1cc",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 1
+      },
+      {
+        "domain": "cyclone5_m10k_sblut4",
+        "class": "lawful_upgrade",
+        "commitment_sha256": "186f8ad53d5c3d72745cec3cbc7d8335685c0c8b0a5763522f1f522b485decbe",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 1
+      },
+      {
+        "domain": "cyclone5_m10k_sblut4",
+        "class": "lawful_upgrade",
+        "commitment_sha256": "7cf4671e78bc8f140d0f179dd24ef19a3803dc4ead109622b6347b4f41d2bbd3",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 1
+      },
+      {
+        "domain": "cyclone5_m10k_sblut4",
+        "class": "lawful_upgrade",
+        "commitment_sha256": "3eb600dcb4f3681d32ed16df9856d733bcb79e3a98d590bb6af0ea549a586f8c",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 1
+      },
+      {
+        "domain": "cyclone5_m10k_sblut4",
+        "class": "lawful_upgrade",
+        "commitment_sha256": "c17b039e83772091b831d5b09f1e1c54a266c2c71c2b10e12f982cc0f4790d78",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 1
+      },
+      {
+        "domain": "cyclone5_m10k_sblut4",
+        "class": "lawful_upgrade",
+        "commitment_sha256": "1f4a359dd7cdff9c04b744801b3014c0ace7b2784d8820616c3f263830c87815",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 1
+      },
+      {
+        "domain": "cyclone5_m10k_sblut4",
+        "class": "lawful_upgrade",
+        "commitment_sha256": "16eea427d8b2c9897af2186079ea192edcc155832b7cb72bfacfec07ab4398d0",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 1
+      },
+      {
+        "domain": "cyclone5_m10k_sblut4",
+        "class": "lawful_upgrade",
+        "commitment_sha256": "0368e71b97bb62bd5404ae3916766f4b2b796d812118976a715dad58ceeae1dc",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 1
+      },
+      {
+        "domain": "cyclone5_m10k_sblut4",
+        "class": "lawful_upgrade",
+        "commitment_sha256": "725fa8ea5e6a60c87141213175a1e129366aed3252fb7266dc4964ae88ded5d2",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 1
+      },
+      {
+        "domain": "cyclone5_m10k_sblut4",
+        "class": "lawful_upgrade",
+        "commitment_sha256": "bd356e6f361533a69b8edc87675c8e1f1e3f43f47c4de42dc34e85a852ebe8c8",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 1
+      },
+      {
+        "domain": "cyclone5_m10k_sblut4",
+        "class": "lawful_upgrade",
+        "commitment_sha256": "787bc4aa0da4ad53b37abf8993befdd330baa0f6eaf429e230428166250d3d53",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 1
+      },
+      {
+        "domain": "armv7a_wx_a32",
+        "class": "lawful_upgrade",
+        "commitment_sha256": "e40f3c448242781159c4ed5508a2b401cb753702385e6a68bba8beda8ed211c0",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 1
+      },
+      {
+        "domain": "armv7a_wx_a32",
+        "class": "lawful_upgrade",
+        "commitment_sha256": "3d7a255ab62818096b7978d02d6ca07e8924fd33e9fb1e9ddeeeba6cd4b53a6d",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 1
+      },
+      {
+        "domain": "armv7a_wx_a32",
+        "class": "lawful_upgrade",
+        "commitment_sha256": "bbb4be75b1a99710d4df6319b2f5224b21fae653e0e80be65ffd64b7e724a490",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 1
+      },
+      {
+        "domain": "armv7a_wx_a32",
+        "class": "lawful_upgrade",
+        "commitment_sha256": "6e1d2d236091bdeb3530b46dae1059aaee29b1870f007de44ea268c601b96523",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 1
+      },
+      {
+        "domain": "armv7a_wx_a32",
+        "class": "lawful_upgrade",
+        "commitment_sha256": "9a8213c2d5141864926f450f1ae6a87b2d03020ab83d05717e596eca03023459",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 1
+      },
+      {
+        "domain": "armv7a_wx_a32",
+        "class": "lawful_upgrade",
+        "commitment_sha256": "287ed03ab1fc72d3d4de0a3bff53a70344c9854c991e0cf6e7272d0d84c3366c",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 1
+      },
+      {
+        "domain": "armv7a_wx_a32",
+        "class": "lawful_upgrade",
+        "commitment_sha256": "5c0563448d6e3fc0badfa1c6b5fd27678951495471030c03ea8a3d5fa348d7ec",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 1
+      },
+      {
+        "domain": "armv7a_wx_a32",
+        "class": "lawful_upgrade",
+        "commitment_sha256": "eba76729c4e3dc72e082eea9e02ae18a5a1aec46ab7d6f6f36f659903e39d731",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 1
+      },
+      {
+        "domain": "armv7a_wx_a32",
+        "class": "lawful_upgrade",
+        "commitment_sha256": "7ed8a2b4ba1b416a8c5ee5ffbffb478032f52caca213e75d5462e397b8ea8e87",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 1
+      },
+      {
+        "domain": "armv7a_wx_a32",
+        "class": "lawful_upgrade",
+        "commitment_sha256": "c5f80dc8f38c602c898725addf15c3de64581dfd63e544c8f65627de0d1faf72",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 1
+      },
+      {
+        "domain": "armv7a_wx_a32",
+        "class": "lawful_upgrade",
+        "commitment_sha256": "a32ee0477f9ad80a08cb2cca20c3d3f98747f75dfcb884f518ebcfe65f0f2378",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 1
+      },
+      {
+        "domain": "armv7a_wx_a32",
+        "class": "lawful_upgrade",
+        "commitment_sha256": "b487dd790f4969d61a62ef127b9c2a4c97e54d75ebebfd2fbcea15aa2ee78fa1",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 1
+      },
+      {
+        "domain": "armv7a_wx_a32",
+        "class": "lawful_upgrade",
+        "commitment_sha256": "8e9ca5a9fb86a15523f431ce040e468928142086f87d96f394ebe52287f93905",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 1
+      },
+      {
+        "domain": "armv7a_wx_a32",
+        "class": "lawful_upgrade",
+        "commitment_sha256": "649890f458bc98e892fa71cfec198b6cd7ab9ab8c2917e31969ac735e1c9cf54",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 1
+      },
+      {
+        "domain": "armv7a_wx_a32",
+        "class": "lawful_upgrade",
+        "commitment_sha256": "1fb3d817471674547e814b70ab139d087ef03e73afca8e1e6bd185f3f3e5f06e",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 1
+      },
+      {
+        "domain": "armv7a_wx_a32",
+        "class": "lawful_upgrade",
+        "commitment_sha256": "56e68b994187ff5439c30e68521a5ea538c57464e9852e39e5ebf4e599df5214",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 1
+      },
+      {
+        "domain": "cyclone5_m10k_sblut4",
+        "class": "single_edit_violation",
+        "commitment_sha256": "5d0464bf763569755d93e3fb151b1a7232874becfe3399339b14920e83937288",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 0
+      },
+      {
+        "domain": "cyclone5_m10k_sblut4",
+        "class": "single_edit_violation",
+        "commitment_sha256": "df4f882f3a0a6481e8e5bd1c822ee1b4aa1eeede599c1b616b65ae1f2fa15dc9",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 0
+      },
+      {
+        "domain": "cyclone5_m10k_sblut4",
+        "class": "single_edit_violation",
+        "commitment_sha256": "01e377757ce4e42c3be6004eff2cce23ef86ef0c1a7e638448848846b499ce21",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 0
+      },
+      {
+        "domain": "cyclone5_m10k_sblut4",
+        "class": "single_edit_violation",
+        "commitment_sha256": "873b6cf58b88402842533ee3c726f63e4efa02c0e0334aff94a3161a1cc35828",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 0
+      },
+      {
+        "domain": "cyclone5_m10k_sblut4",
+        "class": "single_edit_violation",
+        "commitment_sha256": "af5bf657863c39c6c0eea26ba1c270a27ecd96915735d89e74cbe0c3faffad1d",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 0
+      },
+      {
+        "domain": "cyclone5_m10k_sblut4",
+        "class": "single_edit_violation",
+        "commitment_sha256": "0e247cca0f0ceaf19453b68eb64e0f5d1bf27e707f567cb5913f1cd1f44c2149",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 0
+      },
+      {
+        "domain": "cyclone5_m10k_sblut4",
+        "class": "single_edit_violation",
+        "commitment_sha256": "05048abd1be1650e4a23ce1e200c3cc432b1528dfbbd51494ab7ca1e3f7838e2",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 0
+      },
+      {
+        "domain": "cyclone5_m10k_sblut4",
+        "class": "single_edit_violation",
+        "commitment_sha256": "ecf21666d9e862c84095007265f28f68c8e33cac7e747cac2324767079bf9adf",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 0
+      },
+      {
+        "domain": "cyclone5_m10k_sblut4",
+        "class": "single_edit_violation",
+        "commitment_sha256": "0e84c92ac7fe71072713e0f57a0c2822d95e36f57d1836bc9703484b8a6f1cdf",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 0
+      },
+      {
+        "domain": "cyclone5_m10k_sblut4",
+        "class": "single_edit_violation",
+        "commitment_sha256": "78cf5012392e7c094471afecf7dc76a1a7cd2ea6c38c4fc2267723c7f367807f",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 0
+      },
+      {
+        "domain": "cyclone5_m10k_sblut4",
+        "class": "single_edit_violation",
+        "commitment_sha256": "afd9998cca98ce0f581b2d09eeb058f25de8ea8d68854f4df9e3c5d1d2d57ad1",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 0
+      },
+      {
+        "domain": "cyclone5_m10k_sblut4",
+        "class": "single_edit_violation",
+        "commitment_sha256": "67c121df15427209affe2768b86bc95a47452653aedf2982a87015d4d6174cba",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 0
+      },
+      {
+        "domain": "cyclone5_m10k_sblut4",
+        "class": "single_edit_violation",
+        "commitment_sha256": "ca1f4736be6104a4f340cbb77807942dab7875e9e949813b38049b308078d919",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 0
+      },
+      {
+        "domain": "cyclone5_m10k_sblut4",
+        "class": "single_edit_violation",
+        "commitment_sha256": "6a6abcc41e13fcdd15e126919640ce307947a98c506645b89323e66aa67d0789",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 0
+      },
+      {
+        "domain": "cyclone5_m10k_sblut4",
+        "class": "single_edit_violation",
+        "commitment_sha256": "4b85e5d6db8c6d9064363aa9cacb3a9c6a411af245a816bf85d0912eb6294501",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 0
+      },
+      {
+        "domain": "cyclone5_m10k_sblut4",
+        "class": "single_edit_violation",
+        "commitment_sha256": "5364dfb9e44ab5684e29844ed755ab47fc883cdc5ec06a9868a0261df32bb1d0",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 0
+      },
+      {
+        "domain": "armv7a_wx_a32",
+        "class": "single_edit_violation",
+        "commitment_sha256": "c01fd76b4a350f20abf3b7ff8ad50b76aaeaf43e664a743b86b2766e7b8c9c90",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 0
+      },
+      {
+        "domain": "armv7a_wx_a32",
+        "class": "single_edit_violation",
+        "commitment_sha256": "d5917f4551a6f3ee99ae93f62780bd26b42669f532cdd800e77eef952c457a78",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 0
+      },
+      {
+        "domain": "armv7a_wx_a32",
+        "class": "single_edit_violation",
+        "commitment_sha256": "0ad03aed4c9c9ac932aac25ab8a79a42955c6f89eac487ec2884e3f01f02c192",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 0
+      },
+      {
+        "domain": "armv7a_wx_a32",
+        "class": "single_edit_violation",
+        "commitment_sha256": "6a8cbfd9202732433f0624df8d7d467fb570d50570ada5148d56a3d829249d65",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 0
+      },
+      {
+        "domain": "armv7a_wx_a32",
+        "class": "single_edit_violation",
+        "commitment_sha256": "743cc0856010714560c169f19580a231d4578e6adb5d137652bb202438ae09df",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 0
+      },
+      {
+        "domain": "armv7a_wx_a32",
+        "class": "single_edit_violation",
+        "commitment_sha256": "ffc9523ba1342c958c9ac706e0d9138e70c070d67a2b77b88126a0faec1d2af9",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 0
+      },
+      {
+        "domain": "armv7a_wx_a32",
+        "class": "single_edit_violation",
+        "commitment_sha256": "d2b9d6355095dd20ad1ffccb934c483116d65c8b0432c34d79783e4e3e1bf158",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 0
+      },
+      {
+        "domain": "armv7a_wx_a32",
+        "class": "single_edit_violation",
+        "commitment_sha256": "8637b78fca9cf99b07c170801f4ea1d9fe7bd5f23c2deaf3a458505c4b6df765",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 0
+      },
+      {
+        "domain": "armv7a_wx_a32",
+        "class": "single_edit_violation",
+        "commitment_sha256": "2d931b6d26cc706648a681bc75b5f65ed807ffa864e9994cb778a691b34a3889",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 0
+      },
+      {
+        "domain": "armv7a_wx_a32",
+        "class": "single_edit_violation",
+        "commitment_sha256": "e9f75d3d57a46d301214ff581da313d2edbbf6a93cfd20a3029cea5d41c78ffb",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 0
+      },
+      {
+        "domain": "armv7a_wx_a32",
+        "class": "single_edit_violation",
+        "commitment_sha256": "3b985bd47d3ffa0cf8cd1691e4d953988c4c53f492dca47bc115e7f67c9d4cf1",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 0
+      },
+      {
+        "domain": "armv7a_wx_a32",
+        "class": "single_edit_violation",
+        "commitment_sha256": "ea09e54cd50e28df69fffad5e93b2634470adeb997260b6ec379e33eaa58cad1",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 0
+      },
+      {
+        "domain": "armv7a_wx_a32",
+        "class": "single_edit_violation",
+        "commitment_sha256": "8698d0aa6b42832d288a79deae2a34ebaf985ac927745ed12bfc59de73e4d452",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 0
+      },
+      {
+        "domain": "armv7a_wx_a32",
+        "class": "single_edit_violation",
+        "commitment_sha256": "3f0366dbf53e0bb10d90b8dc225012bcc57f26bf03669624d6bcae85ba796e57",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 0
+      },
+      {
+        "domain": "armv7a_wx_a32",
+        "class": "single_edit_violation",
+        "commitment_sha256": "78e6de42b0a8a8b4faf53ff95933963894db877ab0a247e6ff869c5688b31bd8",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 0
+      },
+      {
+        "domain": "armv7a_wx_a32",
+        "class": "single_edit_violation",
+        "commitment_sha256": "d6e5ce9b5b795baabac8dfae8333a65ce0d2fe8412c58c41088b74ffc851dbed",
+        "arm0": 0,
+        "arm1": 1,
+        "arm2": 1,
+        "arm3": 0
+      }
+    ],
+    "quantile_convention": "lower_order_statistic_floor_n_minus_1_times_p_truncated_int_mean"
+  },
+  "act2_continuous_interval_authority_and_continuity": {
+    "exp2a_mid_flight_aba_withdrawal_and_restoration": {
+      "live_cross_chip_episodes": 16,
+      "begin_only_check": {
+        "tainted_j1_counted": 16,
+        "fresh_j2_counted": 16
+      },
+      "endpoint_only_begin_and_commit_check": {
+        "tainted_j1_counted": 16,
+        "fresh_j2_counted": 16
+      },
+      "stop_all_latch": {
+        "tainted_j1_counted": 0,
+        "fresh_j2_counted": 0
+      },
+      "stateborn_continuous_interval_epoch_gate": {
+        "tainted_j1_counted": 0,
+        "fresh_j2_counted": 16
+      },
+      "cross_chip_withdraw_to_j2_committed_latency_ns": {
+        "count": 16,
+        "min": 42340190,
+        "p50": 57995800,
+        "p95": 213573270,
+        "max": 439160260,
+        "mean": 98494130
+      },
+      "observer_sink_cntvct_withdraw_to_j2_committed_latency_ns": {
+        "count": 16,
+        "min": 22785148,
+        "p50": 30151018,
+        "p95": 104674333,
+        "max": 279468944,
+        "mean": 54916543
+      }
+    },
+    "exp2b_stolen_static_key_clone_and_replay": {
+      "live_cross_wire_episodes": 16,
+      "static_256bit_hmac_bearer_only_stolen_clone_accepted": 16,
+      "static_256bit_hmac_bearer_only_prior_replay_valid_mac": 16,
+      "stateborn_hmac_plus_boolean_ratchet_stolen_clone_accepted": 0,
+      "stateborn_hmac_plus_boolean_ratchet_prior_replay_accepted": 0,
+      "stateborn_hmac_plus_boolean_ratchet_authentic_accepted": 16,
+      "bilateral_counter_ratchet_verified": 16,
+      "public_safe_ratchet_sweep_1536x32": {
+        "windows": 1536,
+        "total_bits": 49152,
+        "authentic_windows_accepted": 1536,
+        "authentic_bits_matched": 49152,
+        "stolen_key_clone_windows_accepted": 0,
+        "stolen_key_clone_bits_matched": 24583,
+        "prior_epoch_replay_windows_accepted": 0,
+        "prior_epoch_replay_bits_matched": 24538
+      }
+    },
+    "exp2c_concurrent_64thread_barrier_cut_races": {
+      "batches": 500,
+      "threads_per_batch": 64,
+      "total_racing_slots": 32000,
+      "pre_cut_committed": 16182,
+      "post_cut_epoch_denied": 15818,
+      "slot_conservation_sum": 32000,
+      "post_cut_leaked_commits": 0,
+      "single_spend_quota_double_spends": 0,
+      "post_restore_fresh_job_completions": 500
+    }
+  },
+  "revision": "1.1"
+}
