@@ -129,7 +129,7 @@ static void build_public_sensor_cone(struct lut4_cone *c, uint16_t guard_addr) {
     c->g[60] = (struct lut4_gate){{4,  5,  6,  7},  (uint16_t)(1u << ((guard_addr >> 4) & 15u))};
     c->g[61] = (struct lut4_gate){{8,  9,  10, 11}, (uint16_t)(1u << ((guard_addr >> 8) & 15u))};
     c->g[62] = (struct lut4_gate){{12, 13, 14, 15}, (uint16_t)(1u << ((guard_addr >> 12) & 15u))};
-    c->g[63] = (struct lut4_gate){{75, 76, 77, 78}, 0x0000u}; /* Collar combines guard + cancelled parity */
+    c->g[63] = (struct lut4_gate){{75, 76, 77, 78}, 0x0000u}; /* 4-nibble address guard feeding act_w[4..7]; act_w[3] carries separate cancelled parity */
     c->act_w[0] = 68u; c->act_w[1] = 69u; c->act_w[2] = 70u;
     c->act_w[3] = 74u;
     for (uint32_t b = 4u; b < 8u; b++) c->act_w[b] = 79u;

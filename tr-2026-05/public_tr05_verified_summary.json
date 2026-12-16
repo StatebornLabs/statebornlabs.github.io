@@ -1,8 +1,9 @@
 {
   "report_id": "Stateborn-TR-2026-05",
   "title": "TR-2026-05: Zero-Transcript Silicon & Binary Replacement Collar and Cross-Chip Continuous-Interval Authority Across 28 nm FPGA, 32-Bit ARMv7-A, and 64-Bit ARMv8",
-  "commitment_scheme": "SHA256(\"Stateborn/TR-2026-05/v1\" || campaign16 || blinder32_i || candidate_sha256)",
+  "commitment_scheme": "SHA256(\"Stateborn/TR-2026-05/v1\" || campaign16_raw16 || blinder32_i || candidate_sha256_raw32)",
   "campaign16_hex": "7d5b500ef6b898d925a05f6b400106f7",
+  "quantile_convention": "lower_order_statistic_floor_n_minus_1_times_p_truncated_int_mean",
   "hardware_substrates": {
     "primary_silicon_collar_node": {
       "soc_package": "28 nm Cyclone V SE SoC (5CSEMA5F31C6N)",
