@@ -8,6 +8,19 @@
     <meta name="description" content="Open zero-dependency ISO C11 verification harnesses, SHA-256 artifact manifests, and canonical technical release index for Stateborn Labs Inc. (statebornlabs.com).">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://statebornlabs.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Stateborn Labs Inc.">
+    <meta property="og:title" content="Stateborn Labs Inc. | Open Reference Verifiers &amp; Cryptographic Release Index">
+    <meta property="og:description" content="Open zero-dependency ISO C11 verification harnesses, SHA-256 artifact manifests, and canonical technical release index for Stateborn Labs Inc. (statebornlabs.com).">
+    <meta property="og:url" content="https://statebornlabs.github.io/">
+    <meta property="og:image" content="https://statebornlabs.github.io/assets/stateborn-og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Stateborn Labs Inc. | Open Reference Verifiers &amp; Cryptographic Release Index">
+    <meta name="twitter:description" content="Open zero-dependency ISO C11 verification harnesses, SHA-256 artifact manifests, and canonical technical release index for Stateborn Labs Inc.">
+    <meta name="twitter:image" content="https://statebornlabs.github.io/assets/stateborn-og.png">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <style>
       :root { color-scheme: dark; }
       * { box-sizing: border-box; }
@@ -24,6 +37,12 @@
         max-width: 780px;
         margin: 0 auto;
         padding: 36px 24px 64px;
+      }
+      .brand-mark {
+        display: block;
+        width: 148px;
+        height: auto;
+        margin: 0 0 18px -8px;
       }
       .kicker {
         font-size: 11px;
@@ -78,15 +97,16 @@
       "@type": "SoftwareSourceCode",
       "name": "Stateborn Labs Public Reference Verifiers",
       "programmingLanguage": "ISO C11",
-      "codeRepository": "https://github.com/statebornlabs/statebornlabs.github.io",
+      "codeRepository": "https://github.com/StatebornLabs/statebornlabs.github.io",
       "url": "https://statebornlabs.github.io/",
       "author": {
         "@type": "Organization",
         "name": "Stateborn Labs Inc.",
         "url": "https://statebornlabs.com/",
+        "logo": "https://statebornlabs.github.io/assets/stateborn-logo.png",
         "sameAs": [
           "https://statebornlabs.com/",
-          "https://github.com/statebornlabs"
+          "https://github.com/StatebornLabs"
         ]
       }
     }
@@ -94,6 +114,7 @@
   </head>
   <body>
     <main>
+      <a href="https://statebornlabs.com/" style="border-bottom: none;"><img class="brand-mark" src="/assets/stateborn-logo.png" width="148" height="148" alt="Stateborn Labs Inc."></a>
       <div class="kicker">Stateborn Labs Inc. &middot; Open Verification Companion</div>
       <h1>Public Reference Verifiers &amp; Canonical Release Index</h1>
       <p>
@@ -104,7 +125,7 @@
       <p>
         Clone the repository on any POSIX <code>AArch64</code> or <code>x86_64</code> workstation and execute the standalone <code>2<sup>16</sup></code> ROBDD gate-collar and 35-state / 280-transition <code>ABA</code> continuous-interval self-test (<code>0</code> floating-point instructions; add <code>-mgeneral-regs-only</code> on <code>AArch64</code> for <code>0</code> SIMD/vector instructions):
       </p>
-      <pre>git clone https://github.com/statebornlabs/statebornlabs.github.io.git
+      <pre>git clone https://github.com/StatebornLabs/statebornlabs.github.io.git
 cd statebornlabs.github.io
 make verify</pre>
       <p>

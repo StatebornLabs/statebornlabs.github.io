@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://statebornlabs.com/">
+    <img src="assets/stateborn-logo.png" width="210" alt="Stateborn Labs Inc.">
+  </a>
+</p>
+
 # Stateborn Labs Inc. — Public Reference Verifiers & Technical Release Index
 
 Official public verification repository and open reference harnesses for published **Stateborn Labs Inc.** Autonomous R&D Technical Releases.
