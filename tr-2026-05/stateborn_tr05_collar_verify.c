@@ -1,11 +1,17 @@
-/* Stateborn TR-2026-05 (Rev 1.1) Public Zero-Dependency ISO C11 Reference Self-Test (0 floats).
+/* Stateborn TR-2026-05 (Rev 1.1.2) Public Zero-Dependency ISO C11 Reference Self-Test.
  * Standalone public-fixture verifier (does not ingest private blinded bench candidates):
  *  (1) Proves a non-proprietary 64-gate SB_LUT4 cone (all 64 gates in safety fan-in) across all 2^16 states,
  *  (2) Injects a 1-bit (1/65,536) stealth collar mutation, extracts exact witness 0xBEEF, and scalar-verifies it,
  *  (3) Explores the 3-authority ABA continuous-interval product automaton across Begin-Only, Endpoint-Only,
  *      Permanent-Dip Stop-All Latch, and Stateborn Continuous-Interval rules.
  * Compile: cc -std=c11 -O3 -Wall -Wextra -Werror stateborn_tr05_collar_verify.c -o tr05_verify
- * Pure-GPR (0 SIMD/vector regs on AArch64): add -mgeneral-regs-only */
+ * This source uses no floating-point types or operations. The audited ARMv7-A
+ * (23,391 instructions) and AArch64 (8,209 instructions) trial binaries had
+ * 0 floating-point instructions. For the public verifier, make verify-gpr
+ * adds -mgeneral-regs-only on AArch64 and x86_64. Both audited builds had
+ * 0 FP and 0 SIMD (NEON/SSE) instructions. Default x86_64 -O3 builds may
+ * use SSE xmm moves for struct or array initialization and vectorize
+ * integer comparisons. */
 #define _POSIX_C_SOURCE 200809L
 #include <inttypes.h>
 #include <stdint.h>
@@ -266,17 +272,22 @@ int main(void) {
     int stop_ok = (u0 == 1 && u1 == 2 && strace[3] == 3 && strace[4] == 0 && strace[5] == 0);
     int pass = clean_ok && !mut_safe && (wit_mut == target_backdoor) && ((wa & 0xF0u) == 0xF0u) &&
                (mut_breaches == 1u) && (popcnt32(y_seen_mask) >= 16u) &&
-               (st[3] == 35) && (ed[3] == 280) && (er[0] > 0) && (er[1] > 0) && (er[2] > 0) &&
-               (er[3] == 0) && rec_ok && stop_ok;
+               (clean_nodes == 13993) &&
+               (st[0] == 35 && ed[0] == 280 && er[0] == 26) &&
+               (st[1] == 35 && ed[1] == 280 && er[1] == 7) &&
+               (st[2] == 70 && ed[2] == 560 && er[2] == 28) &&
+               (st[3] == 35 && ed[3] == 280 && er[3] == 0) &&
+               rec_ok && stop_ok;
 
-    printf("{\"public_verifier\":\"Stateborn-TR-2026-05-Rev1.1\",\"status\":\"%s\","
+    printf("{\"public_verifier\":\"Stateborn-TR-2026-05-Rev1.1.2\",\"status\":\"%s\","
            "\"public_cone_gates\":64,\"robdd_domain_states\":65536,\"clean_robdd_nodes\":%d,"
            "\"clean_collar_unsat\":%d,\"stealth_1bit_mutant_caught\":%d,"
            "\"extracted_witness_hex\":\"0x%04X\",\"exhaustive_mutant_breach_count\":%u,"
            "\"aba_states\":%d,\"aba_transitions\":%d,"
+           "\"stop_all_paired_states\":%d,\"stop_all_transitions\":%d,"
            "\"rule_errors\":{\"begin_only\":%d,\"endpoints_aba\":%d,\"stop_all_latch\":%d,\"stateborn_interval\":%d},"
            "\"recovery_trace_ok\":%d,\"stopall_dip_latch_ok\":%d,\"elapsed_us\":%" PRIu64 "}\n",
            pass ? "PASS" : "FAIL", clean_nodes, clean_ok, !mut_safe, (unsigned)wit_mut, mut_breaches,
-           st[3], ed[3], er[0], er[1], er[2], er[3], rec_ok, stop_ok, dt_us);
+           st[3], ed[3], st[2], ed[2], er[0], er[1], er[2], er[3], rec_ok, stop_ok, dt_us);
     return pass ? 0 : 1;
 }

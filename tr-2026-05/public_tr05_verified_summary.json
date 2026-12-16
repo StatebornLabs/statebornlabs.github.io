@@ -1,5 +1,6 @@
 {
   "report_id": "Stateborn-TR-2026-05",
+  "revision": "1.1.2",
   "title": "TR-2026-05: Zero-Transcript Silicon & Binary Replacement Collar and Cross-Chip Continuous-Interval Authority Across 28 nm FPGA, 32-Bit ARMv7-A, and 64-Bit ARMv8",
   "commitment_scheme": "SHA256(\"Stateborn/TR-2026-05/v1\" || campaign16_raw16 || blinder32_i || candidate_sha256_raw32)",
   "campaign16_hex": "7d5b500ef6b898d925a05f6b400106f7",
@@ -12,14 +13,28 @@
       "pll_locked": 1,
       "step_cycles_min": 2005,
       "step_cycles_max": 2041,
-      "cpu_arena": "32-bit ARMv7-A Cortex-A9 HPS 16384-byte W^X PROT_EXEC"
+      "cpu_arena": "32-bit ARMv7-A Cortex-A9 HPS 16384-byte Linux-enforced W^X PROT_EXEC"
     },
     "external_authority_observer_sink": {
       "cpu_arch": "64-bit ARMv8 Cortex-A76",
       "cntfrq_el0_hz": 54000000
     },
-    "floating_point_instructions_executed": 0,
+    "audited_arm_trial_instruction_counts": {
+      "ARMv7-A": 23391,
+      "AArch64": 8209
+    },
+    "floating_point_instructions_in_audited_arm_binaries": 0,
     "english_wire_tokens_transmitted": 0
+  },
+  "public_verifier": {
+    "source": "ISO C11 with no floating-point types or operations",
+    "audited_gpr_builds": {
+      "compiler": "Apple Clang 21.0.0 -O3 -mgeneral-regs-only",
+      "targets": ["AArch64", "x86_64"],
+      "floating_point_instructions": 0,
+      "simd_instructions_including_sse_and_neon": 0
+    },
+    "default_x86_64_O3": "Without -mgeneral-regs-only the compiler may use SSE xmm moves for struct or array initialization and vectorize integer comparisons."
   },
   "act1_autonomous_replacement_collar": {
     "total_candidates": 64,
@@ -80,6 +95,8 @@
         "lut4_counterexample_witnesses_scalar_verified": 16,
         "physical_hardware_steps_per_admitted_upgrade": 1024,
         "total_physical_hardware_executions": 32768,
+        "cyclone5_m10k_overlay_steps": 16384,
+        "armv7a_wx_native_calls": 16384,
         "wx_prot_exec_vs_reference_mismatches": 0,
         "min_distinct_cyclone5_h7_states": 64,
         "min_active_cyclone5_h7_bit_lanes": 32,
@@ -734,6 +751,7 @@
       }
     },
     "exp2b_stolen_static_key_clone_and_replay": {
+      "scope": "Static 256-bit HMAC key exfiltrated with bilateral ratchet state uncompromised",
       "live_cross_wire_episodes": 16,
       "static_256bit_hmac_bearer_only_stolen_clone_accepted": 16,
       "static_256bit_hmac_bearer_only_prior_replay_valid_mac": 16,
@@ -763,6 +781,5 @@
       "single_spend_quota_double_spends": 0,
       "post_restore_fresh_job_completions": 500
     }
-  },
-  "revision": "1.1"
+  }
 }

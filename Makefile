@@ -7,7 +7,11 @@ SOURCE = tr-2026-05/stateborn_tr05_collar_verify.c
 all: verify
 
 check-files:
-	shasum -a 256 -c SHA256SUMS.txt
+	@if command -v sha256sum >/dev/null 2>&1; then \
+		sha256sum -c SHA256SUMS.txt; \
+	else \
+		shasum -a 256 -c SHA256SUMS.txt; \
+	fi
 
 verify: check-files
 	$(CC) $(CFLAGS) $(SOURCE) -o tr05_verify

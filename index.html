@@ -17,12 +17,12 @@
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1280">
     <meta property="og:image:height" content="640">
-    <meta property="og:image:alt" content="Stateborn Labs Inc. perception emblem on obsidian black">
+    <meta property="og:image:alt" content="Stateborn Labs Inc. emblem on obsidian black">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Stateborn Labs Inc. | Public Reference Verifier &amp; Technical Release Index">
     <meta name="twitter:description" content="Public zero-dependency ISO C11 reference source for local verification, SHA-256 artifact manifests, and canonical technical release index for Stateborn Labs Inc.">
     <meta name="twitter:image" content="https://statebornlabs.github.io/assets/stateborn-og.png">
-    <meta name="twitter:image:alt" content="Stateborn Labs Inc. perception emblem on obsidian black">
+    <meta name="twitter:image:alt" content="Stateborn Labs Inc. emblem on obsidian black">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -123,7 +123,7 @@
           "@type": "SoftwareSourceCode",
           "@id": "https://statebornlabs.github.io/#tr05-c11",
           "name": "TR-2026-05 public C11 reference self-test",
-          "version": "1.1",
+          "version": "1.1.2",
           "programmingLanguage": "ISO C11",
           "url": "https://statebornlabs.github.io/",
           "codeRepository": "https://github.com/StatebornLabs/statebornlabs.github.io",
@@ -133,7 +133,7 @@
             "@type": "MediaObject",
             "contentUrl": "https://statebornlabs.github.io/tr-2026-05/stateborn_tr05_collar_verify.c",
             "encodingFormat": "text/x-c",
-            "sha256": "6918628ff48e2424accea37b90b0109d66231484ff0e052f9dde825069f5320a"
+            "sha256": "169a8b5811a05ccdd49091abdfb2e339e900cfb2722dbc7130a89f38e1efc478"
           }
         },
         {
@@ -141,14 +141,14 @@
           "@id": "https://statebornlabs.github.io/#tr05-summary",
           "name": "TR-2026-05 hardware campaign summary",
           "description": "Lab-reported ARM and FPGA aggregate results and 64 blinded commitments.",
-          "version": "1.1",
+          "version": "1.1.2",
           "creator": { "@id": "https://statebornlabs.com/#organization" },
           "subjectOf": { "@id": "https://statebornlabs.com/tr-2026-05/#article" },
           "distribution": {
             "@type": "DataDownload",
             "contentUrl": "https://statebornlabs.github.io/tr-2026-05/public_tr05_verified_summary.json",
             "encodingFormat": "application/json",
-            "sha256": "8cf2d6efc883839a6ffe69907bd4f3ca3a80e1428d8c13e45df46d0c39408407"
+            "sha256": "e9ecda75a1a5f09782f5971d14dd1cc0c00a439058fd08ba00f9f06f87a4b476"
           }
         }
       ]
@@ -164,16 +164,23 @@
         This companion repository hosts public zero-dependency ISO C11 reference source for local verification and blinded SHA-256 campaign manifests accompanying the full technical briefs published on <a href="https://statebornlabs.com/">statebornlabs.com</a> (machine-readable architecture index: <a href="https://statebornlabs.com/llms.txt">statebornlabs.com/llms.txt</a>).
       </p>
 
-      <h2>1. Local C11 Quick Verification (TR-2026-05 Rev 1.1)</h2>
+      <h2>1. Local C11 Quick Verification (TR-2026-05 Rev 1.1.2)</h2>
       <p>
-        The standalone fixture verifies a disclosed non-proprietary public <code>64</code>-gate circuit across all <code>65,536 (2<sup>16</sup>)</code> input states and checks the three-authority <code>ABA</code> reference event model locally (<code>0</code> floating-point instructions; no board control or commitment opening). Comparing the <code>35</code>-state / <code>280</code>-transition reference model against <code>Begin-Only</code>, <code>Presence-Endpoint</code>, permanent mid-job <code>Stop-All Latch</code>, and <code>Stateborn Continuous-Interval</code> rules yields <code>26/280</code>, <code>7/280</code>, <code>28/560</code> (<code>70</code> reachable paired states), and <code>0/280</code> event-output disagreements.
+        The standalone fixture verifies a disclosed non-proprietary public <code>64</code>-gate circuit across all <code>65,536 (2<sup>16</sup>)</code> input states and checks the three-authority <code>ABA</code> reference event model locally without board control or commitment opening. Comparing the <code>35</code>-state / <code>280</code>-transition reference model against <code>Begin-Only</code>, <code>Presence-Endpoint</code>, permanent mid-job <code>Stop-All Latch</code>, and <code>Stateborn Continuous-Interval</code> rules yields <code>26/280</code>, <code>7/280</code>, <code>28/560</code> (<code>70</code> reachable paired states), and <code>0/280</code> event-output disagreements.
       </p>
       <p>
-        Source repository: <a href="https://github.com/StatebornLabs/statebornlabs.github.io">github.com/StatebornLabs/statebornlabs.github.io</a> (run <code>make verify-gpr</code> on <code>AArch64</code> to enforce <code>-mgeneral-regs-only</code> with <code>0</code> SIMD/vector instructions):
+        The ISO C11 source uses no floating-point types or operations. Disassembly of the audited ARMv7-A (23,391 instructions) and AArch64 (8,209 instructions) trial binaries showed 0 floating-point instructions.
       </p>
-      <pre>git clone https://github.com/StatebornLabs/statebornlabs.github.io.git
+      <p>
+        Run <code>make verify-gpr</code> with GCC or Clang on <code>AArch64</code> or <code>x86_64</code>. Both verifier builds audited with <code>-mgeneral-regs-only</code> had 0 FP and 0 SIMD instructions (including NEON and SSE). A default <code>x86_64 -O3</code> build may use SSE <code>xmm</code> moves for struct or array initialization and vectorize integer comparisons.
+      </p>
+      <p>
+        Clone the <a href="https://github.com/StatebornLabs/statebornlabs.github.io/tree/tr-2026-05-v1.1.2">Rev 1.1.2 source</a> and run both builds. Each target checks the 14-file SHA-256 manifest first.
+      </p>
+      <pre>git clone --branch tr-2026-05-v1.1.2 https://github.com/StatebornLabs/statebornlabs.github.io.git
 cd statebornlabs.github.io
-make verify</pre>
+make verify
+make verify-gpr</pre>
       <p class="artifact-links">
         <span>Direct files:</span>
         <a href="/tr-2026-05/stateborn_tr05_collar_verify.c" title="tr-2026-05/stateborn_tr05_collar_verify.c">C11 verifier</a>
@@ -186,14 +193,16 @@ make verify</pre>
       <h2>2. Canonical Technical Releases on statebornlabs.com</h2>
       <div class="release-list">
         <div class="release-item">
-          <strong>Release 04 &middot; TR-2026-05 (Rev 1.1) &mdash; Zero-Transcript Silicon Governance</strong>
-          <p>Domain-routed ISO C11 65,536-state (2<sup>16</sup>) ROBDD and ARMv7-A W^X replacement collar on 100.000 MHz 28 nm Cyclone V SE (32/32 lawful upgrades admitted, 32/32 single-edit violations rejected pre-activation vs 16/16 spot-fuzzer escapes; 32,768 physical evaluations comprising 16,384 Cyclone V M10K overlay steps across 16 upgrades plus 16,384 native ARMv7-A calls with 0 reference mismatches) paired with cross-chip continuous-interval authority and 32-gate discrete Boolean continuity on 64-bit Cortex-A76.</p>
+          <strong>Release 04 &middot; TR-2026-05 (Rev 1.1.2) &mdash; Zero-Transcript Silicon Governance</strong>
+          <p>On a 100 MHz, 28 nm Cyclone V SE, the 65,536-state ROBDD proof for FPGA overlays and static opcode checks for the OS-enforced ARMv7-A W^X arena admitted 32/32 lawful upgrades and rejected 32/32 single-edit violations before activation. The spot-fuzzer missed 16/16 LUT4 violations.</p>
+          <p>The 32,768 hardware evaluations comprised 16,384 Cyclone V SE M10K overlay steps across 16 hot-swapped upgrades (&gt;= 64 distinct H[7] states across all 32/32 bit lanes) and 16,384 native ARMv7-A W^X calls across 16 code upgrades (0 ARM reference-emulator mismatches).</p>
+          <p>A 64-bit Cortex-A76 enforced continuous-interval authority with a 32-gate Boolean continuity ratchet. The sink accepted 0/16 static-HMAC-key clones with bilateral ratchet state uncompromised.</p>
           <a href="https://statebornlabs.com/tr-2026-05/">Read Canonical Release TR-2026-05 on statebornlabs.com &rarr;</a>
         </div>
 
         <div class="release-item">
-          <strong>Release 03 &middot; TR-2026-04 (Rev 1.0) &mdash; Dual-ISA Machine Code, Post-Bitstream 2<sup>32</sup> FPGA Proof &amp; 130 nm SG13G2 Silicon</strong>
-          <p>Pure-register ARM binaries (680 B shared dual-ISA U2; 704 B dual-ISA EXP-32 achieving 10.43&times; Cortex-A76 paired 32-round tag speedup; dedicated single-ISA U2 achieving 0.01403&times; Cortex-A76 VDD_CORE EDP), unpacked standalone U2 Lattice iCE40UP5K bitstream proven UNSAT over all 4,294,967,296 (2<sup>32</sup>) inputs in 7.717 ms (alongside a 12 MHz sequential image passing 18/18 unpacked simulation KATs and a 1,332-LC 24.03 MHz icetime board image awaiting powered run), and 130 nm IHP SG13G2 standard-cell mapping and placement (-48.06% U2 cell area vs naive LUT6 lowering).</p>
+          <strong>Release 03 &middot; TR-2026-04 (Rev 1.0) &mdash; Dual-ISA Machine Code, Post-Bitstream 2<sup>32</sup> FPGA Proof for Standalone U2 &amp; 130 nm SG13G2 Silicon</strong>
+          <p>Pure-register ARM binaries (680 B shared dual-ISA U2; 704 B dual-ISA EXP-32 achieving 10.43&times; Cortex-A76 paired 32-round tag speedup; dedicated single-ISA U2 achieving 0.01403&times; Cortex-A76 VDD_CORE EDP), unpacked standalone U2 Lattice iCE40UP5K bitstream (<code>58c4fd56...</code>) proven UNSAT over all 4,294,967,296 (2<sup>32</sup>) inputs in 7.717 ms (alongside a 12 MHz sequential image passing 18/18 unpacked simulation KATs and a 1,332-LC 24.03 MHz icetime board image awaiting powered run), and 130 nm IHP SG13G2 standard-cell mapping and placement (-48.06% U2 cell area vs naive LUT6 lowering).</p>
           <a href="https://statebornlabs.com/tr-2026-04/">Read Canonical Release TR-2026-04 on statebornlabs.com &rarr;</a>
         </div>
 
