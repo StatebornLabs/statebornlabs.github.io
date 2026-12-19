@@ -366,7 +366,7 @@
       </nav>
 
       <article class="doc-article">
-        <div class="section-kicker">Stateborn Labs Inc. &middot; Autonomous R&amp;D Release 05 &middot; Dec 16, 2026</div>
+        <div class="section-kicker">Stateborn Labs Inc. &middot; Modified Superintelligence &middot; Autonomous R&amp;D Release 05 &middot; Dec 16, 2026</div>
         <h1>Exhaustive Proofs for a 108-Byte ECG Routine and a Two-Gate Cytology Rule, with Encrypted TFHE Evaluation</h1>
         <p>
           The slowest tick in 16,900,000 held-out ECG samples took <strong>44 cycles</strong> in the emulator. A proof over every input and memory state found a <strong>46-cycle</strong> tick. In a second experiment, the two-gate LUT4 and linear cytology rules agreed on all 114 held-out cases. Checking every possible flag pattern found <strong>14 disagreements</strong>.
@@ -505,7 +505,7 @@
         <pre><code>cc -std=c11 -O3 -Wall -Wextra -Werror stateborn_tr06_applied_verify.c -o tr06_verify
 ./tr06_verify</code></pre>
         <p>
-          Look for <code>Stateborn-TR-2026-06-Rev1.0.1</code> and <code>PASS</code>. The verifier checks the embedded artifacts and the formal results. It does not rerun the dataset or TFHE measurements. In the <a href="https://github.com/StatebornLabs/statebornlabs.github.io">companion repository</a>, <code>make verify</code> and <code>make verify-gpr</code> check the manifest and build both TR-2026-05 (Rev 1.1.2) and TR-2026-06 (Rev 1.0.1).
+          Look for <code>Stateborn-TR-2026-06-Rev1.0.1</code> and <code>PASS</code>. The verifier checks the embedded artifacts and the formal results. It does not rerun the dataset or TFHE measurements. In the <a href="https://github.com/StatebornLabs/statebornlabs.github.io">companion repository</a>, <code>make verify</code> and <code>make verify-gpr</code> check the manifest and run the four C verifiers for TR-2026-05 through TR-2026-08. <code>make verify</code> also runs the two Python receipt verifiers.
         </p>
         <p>
           The audited AArch64 and x86_64 verifier builds with <code>-O3 -mgeneral-regs-only</code> contained 0 floating-point and 0 SIMD instructions, including NEON and SSE. This finding covers the compiled verifier code. Default optimization may use vector registers. It makes no claim about system libraries or TFHE code.
@@ -513,7 +513,7 @@
         <ul>
           <li><a href="/tr-2026-06/stateborn_tr06_applied_verify.c">Verifier source</a> &middot; SHA-256 <code>b80d3f9c1878f958303b05ab6da98ba16a71bca6cfe85987bacee6d5cd211971</code></li>
           <li><a href="/tr-2026-06/public_tr06_verified_summary.json">Verified summary and experimental results</a> &middot; SHA-256 <code>a833e0fd2fadda3f2a958138598637b3043af48805c23a24c096377386ef43f5</code></li>
-          <li><a href="/SHA256SUMS.txt">Companion repository manifest</a> &middot; Includes both verifier sources and summaries</li>
+          <li><a href="/SHA256SUMS.txt">Companion repository manifest</a> &middot; Includes the C sources for TR-2026-05 through TR-2026-08, their summaries or receipts and the two Python verifiers</li>
         </ul>
 
         <div class="doc-cta-box">

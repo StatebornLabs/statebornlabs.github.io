@@ -17,7 +17,7 @@ Official public verification repository and reference source for local verificat
 
 ## Verify published releases
 
-Run these targets from the repository root. Each checks [SHA256SUMS.txt](./SHA256SUMS.txt) using `sha256sum` or `shasum -a 256`, compiles fresh binaries and runs all standalone verifiers (`TR-2026-05` through `TR-2026-08`). Git pins text files to LF even with `core.autocrlf=true`.
+Run these targets from the repository root. Each checks [SHA256SUMS.txt](./SHA256SUMS.txt) using `sha256sum` or `shasum -a 256`, compiles fresh binaries and runs all four C verifiers (`TR-2026-05` through `TR-2026-08`). Only `make verify` also runs the two Python receipt verifiers. Git pins text files to LF even with `core.autocrlf=true`.
 
 ```sh
 make verify
@@ -31,7 +31,7 @@ On AArch64 and x86_64 the second target uses `-mgeneral-regs-only`. The audited 
 [Read the technical brief](https://statebornlabs.com/tr-2026-08/) · [Download the C11 source](./tr-2026-08/policy.c) · [Zero-dependency Python receipt verifier](./tr-2026-08/verify_tr08.py) · [Inspect the JSON receipt](./tr-2026-08/tr-2026-08-receipt.json)
 
 ```sh
-cd tr-2026-08 && python3 -S verify_tr08.py
+(cd tr-2026-08 && python3 -I -S verify_tr08.py)
 # or compile the standalone ISO C11 proof directly:
 cc -std=c11 -O3 -Wall -Wextra -Werror tr-2026-08/policy.c -o tr08_verify && ./tr08_verify
 ```
@@ -44,7 +44,7 @@ cc -std=c11 -O3 -Wall -Wextra -Werror tr-2026-08/policy.c -o tr08_verify && ./tr
 [Read the technical brief](https://statebornlabs.com/tr-2026-07/) · [Download the C11 source](./tr-2026-07/collar.c) · [Zero-dependency Python receipt verifier](./tr-2026-07/verify_tr07.py) · [Inspect the JSON receipt](./tr-2026-07/tr-2026-07-receipt.json)
 
 ```sh
-cd tr-2026-07 && python3 -S verify_tr07.py
+(cd tr-2026-07 && python3 -I -S verify_tr07.py)
 # or compile the standalone ISO C11 proof directly:
 cc -std=c11 -O3 -Wall -Wextra -Werror tr-2026-07/collar.c -o tr07_verify && ./tr07_verify
 ```
@@ -131,9 +131,9 @@ cc -std=c11 -O3 -Wall -Wextra -Werror tr-2026-05/stateborn_tr05_collar_verify.c 
    [Canonical brief](https://statebornlabs.com/tr-2026-07/) · [C11 collar proof](./tr-2026-07/collar.c) · [Verified receipt](./tr-2026-07/tr-2026-07-receipt.json)  
    Sub-millisecond `0.124 ms` 16-channel `HotHBM2` top-8 sparse-MoE execution on physical `VU47P` silicon (`819.20 GB/s` 64-channel dual-card pod read, `500,000,000/500,000,000` sampled 64-bit checks after CDO bank repair), exhaustive `4,294,967,296/4,294,967,296` (`2^32`) 17-`LUT4` `ROBDD` permission/revocation collar equivalence (`8/8` fault mutants caught `SAT`), `1.04T` Xeon `RAPL` energy scaling (`-88.27%` on six hits, `128/128` near-miss rejections), and `IHP 130 nm SG13G2` physical signoff (`10/10` TinyTapeout prechecks, `0` LVS mismatches).
 
-7. **Release 07 · `TR-2026-08` (Rev 1.0) · Binary-Field Zero-Knowledge `LUT4` Inference & In-Circuit `ROBDD` Monotonicity Certificates**  
+7. **Release 07 · `TR-2026-08` (Rev 1.0) · Binary-Field Zero-Knowledge `LUT4` Inference & Monotonicity Certificates**  
    [Canonical brief](https://statebornlabs.com/tr-2026-08/) · [C11 monotonicity proof](./tr-2026-08/policy.c) · [Verified receipt](./tr-2026-08/tr-2026-08-receipt.json)  
-   Transparent `Binius64` binary-field zero-knowledge `LUT4` proving (`3.30x` batch speedup and `14.3x` cold-process speedup over `Groth16` across `7/7` paired 16-row runs on `112/112` held-out WDBC cases, `304.61 records/s` at 64 rows, `0/512` false accepts) paired with an independent 51-`LUT4`, 31-node `ROBDD` monotonicity proof over all `4,294,967,296/4,294,967,296` ordered 16-bit input pairs (`0x0DE4 -> 0x0DE5` single-bit fault witness caught in `< 7 ms`).
+   Transparent `Binius64` binary-field zero-knowledge `LUT4` proving (`3.30x` batch speedup and `14.3x` cold-process speedup over `Groth16` across `7/7` paired 16-row runs on `112/112` held-out WDBC cases, `304.61 records/s` at 64 rows, `0/512` false accepts) paired with an independent 51-`LUT4`, 31-node `ROBDD` monotonicity proof over all `4,294,967,296/4,294,967,296` ordered 16-bit input pairs (`0x0DE4 -> 0x0DE5` single-bit fault witness). The proof enforces 160 edges and 10 endpoints in-circuit. The global ROBDD runs independently. The original fitted-circuit sweep and mutation took 4.786 ms.
 
 ---
 
