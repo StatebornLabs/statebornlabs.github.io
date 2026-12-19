@@ -15,16 +15,42 @@ Official public verification repository and reference source for local verificat
 
 ---
 
-## Verify both releases
+## Verify published releases
 
-Run these targets from the repository root. Each checks [SHA256SUMS.txt](./SHA256SUMS.txt) using `sha256sum` or `shasum -a 256`, compiles fresh binaries and runs both verifiers. Git pins text files to LF even with `core.autocrlf=true`.
+Run these targets from the repository root. Each checks [SHA256SUMS.txt](./SHA256SUMS.txt) using `sha256sum` or `shasum -a 256`, compiles fresh binaries and runs all standalone verifiers (`TR-2026-05` through `TR-2026-08`). Git pins text files to LF even with `core.autocrlf=true`.
 
 ```sh
 make verify
 make verify-gpr
 ```
 
-On AArch64 and x86_64 the second target uses `-mgeneral-regs-only`. The audited verifier code for both reports contained **0 floating-point and 0 SIMD instructions** under that flag. Default optimization may emit vector instructions. The audit excludes system libraries.
+On AArch64 and x86_64 the second target uses `-mgeneral-regs-only`. The audited verifier code for all four reports contained **0 floating-point and 0 SIMD instructions** under that flag. Default optimization may emit vector instructions. The audit excludes system libraries.
+
+## TR-2026-08 (Rev 1.0) · Binary-field zero-knowledge LUT4 inference & monotonicity certificates
+
+[Read the technical brief](https://statebornlabs.com/tr-2026-08/) · [Download the C11 source](./tr-2026-08/policy.c) · [Zero-dependency Python receipt verifier](./tr-2026-08/verify_tr08.py) · [Inspect the JSON receipt](./tr-2026-08/tr-2026-08-receipt.json)
+
+```sh
+cd tr-2026-08 && python3 -S verify_tr08.py
+# or compile the standalone ISO C11 proof directly:
+cc -std=c11 -O3 -Wall -Wextra -Werror tr-2026-08/policy.c -o tr08_verify && ./tr08_verify
+```
+
+- **51-LUT4 monotonicity proof.** The standalone C11 mapping realizes an independent public 51-LUT4 implementation (5 direct cells, 35 decomposed cells, 5 comparators, 4 OR reductions and 2 output rails) with a 31-node clean ROBDD, 16/16 UNSAT falling-edge queries, 65,536/65,536 scalar states (`26,090` positives, `524,288/524,288` rising edges), and an exhaustive `4,294,967,296/4,294,967,296` ordered-pair implication check (`43,046,721` comparable pairs). Mutating root bit 7 yields SAT at `0x0DE4 -> 0x0DE5` (`1 -> 0`, `9,900` falling edges); editing only the direct path suppresses both rails on `1,650` states.
+- **Recorded Binius64 vs. Groth16 benchmarks.** Across `7/7` paired observations of 16 rows (`112/112` held-out WDBC cases, `110/112` accuracy, `0/512` randomized false accepts), transparent `Binius64` proved batches `3.30x` faster (`14.3x` cold-process ratio including validated key loading) and reached `304.61 records/s` at 64 rows. Stateborn Labs Inc. originates proprietary silicon and cryptographic architectures on Modified Superintelligence and licenses standalone IP cores globally.
+
+## TR-2026-07 (Rev 1.0) · Metabolic agent silicon & self-healing hardware collars
+
+[Read the technical brief](https://statebornlabs.com/tr-2026-07/) · [Download the C11 source](./tr-2026-07/collar.c) · [Zero-dependency Python receipt verifier](./tr-2026-07/verify_tr07.py) · [Inspect the JSON receipt](./tr-2026-07/tr-2026-07-receipt.json)
+
+```sh
+cd tr-2026-07 && python3 -S verify_tr07.py
+# or compile the standalone ISO C11 proof directly:
+cc -std=c11 -O3 -Wall -Wextra -Werror tr-2026-07/collar.c -o tr07_verify && ./tr07_verify
+```
+
+- **17-LUT4 2^32 permission & revocation collar proof.** Synthesizes all 272 LUT4 configuration bits from Boolean equations and proves ROBDD equivalence and disjoint one-hot partitioning across all `4,294,967,296/4,294,967,296` (`2^32`) assignments (`522,240` allow, `1,069,025,280` fallback, `3,225,419,776` deny), catching `8/8` independent one-bit LUT faults with scalar-replayed SAT witnesses and matching `6/6` recorded hardware vectors.
+- **Recorded VU47P HBM2, 1.04T RAPL & IHP 130 nm SG13G2 signoff receipts.** Verifies receipt integrity for the `0.124 ms` 16-channel `HotHBM2` top-8 GEMV (`24,576/24,576` checked `INT32` outputs, `819.20 GB/s` 64-channel dual-`VU47P` pod read, `500,000,000/500,000,000` sampled 64-bit checks after CDO bank repair), live `30.5B` MoE spot checks (`4,096/4,096` over `283,464` projections), `1.04T` 4-rail Xeon `RAPL` aggregates (`14/14` authorized parity, `128/128` near-miss rejections), and `IHP 130 nm SG13G2` physical layout signoff (`10/10` TinyTapeout prechecks, `0` LVS mismatches, separate density-filled `0`-DRC macro, and `4,294,967,296/4,294,967,296` post-route `U2` equivalence).
 
 ## TR-2026-06 (Rev 1.0.1) · Applied proofs
 
@@ -101,7 +127,15 @@ cc -std=c11 -O3 -Wall -Wextra -Werror tr-2026-05/stateborn_tr05_collar_verify.c 
 
    Each of four TFHE models produced 114/114 outputs matching its own plaintext results on held-out WDBC cases. Median server evaluation took 33.74 ms for LUT4 and 34.29 ms with packed inputs. The trained linear baseline took 16.88 ms and agreed with LUT4 on the holdout. CART took 51.30 ms and flagged one more malignant case.
 
+6. **Release 06 · `TR-2026-07` (Rev 1.0) · Metabolic Agent Silicon & Self-Healing Hardware Collars**  
+   [Canonical brief](https://statebornlabs.com/tr-2026-07/) · [C11 collar proof](./tr-2026-07/collar.c) · [Verified receipt](./tr-2026-07/tr-2026-07-receipt.json)  
+   Sub-millisecond `0.124 ms` 16-channel `HotHBM2` top-8 sparse-MoE execution on physical `VU47P` silicon (`819.20 GB/s` 64-channel dual-card pod read, `500,000,000/500,000,000` sampled 64-bit checks after CDO bank repair), exhaustive `4,294,967,296/4,294,967,296` (`2^32`) 17-`LUT4` `ROBDD` permission/revocation collar equivalence (`8/8` fault mutants caught `SAT`), `1.04T` Xeon `RAPL` energy scaling (`-88.27%` on six hits, `128/128` near-miss rejections), and `IHP 130 nm SG13G2` physical signoff (`10/10` TinyTapeout prechecks, `0` LVS mismatches).
+
+7. **Release 07 · `TR-2026-08` (Rev 1.0) · Binary-Field Zero-Knowledge `LUT4` Inference & In-Circuit `ROBDD` Monotonicity Certificates**  
+   [Canonical brief](https://statebornlabs.com/tr-2026-08/) · [C11 monotonicity proof](./tr-2026-08/policy.c) · [Verified receipt](./tr-2026-08/tr-2026-08-receipt.json)  
+   Transparent `Binius64` binary-field zero-knowledge `LUT4` proving (`3.30x` batch speedup and `14.3x` cold-process speedup over `Groth16` across `7/7` paired 16-row runs on `112/112` held-out WDBC cases, `304.61 records/s` at 64 rows, `0/512` false accepts) paired with an independent 51-`LUT4`, 31-node `ROBDD` monotonicity proof over all `4,294,967,296/4,294,967,296` ordered 16-bit input pairs (`0x0DE4 -> 0x0DE5` single-bit fault witness caught in `< 7 ms`).
+
 ---
 
 ## Commercial & Intellectual Property Notice
-© 2026 Stateborn Labs Inc. (Texas Corporation · Registered Office: 5900 Balcones Drive, Suite 100, Austin, TX 78731). Public reference source for local verification and blinded summary receipts are provided for local technical evaluation; commercial IP licensing, single-team offline evaluations, and sponsored R&D engagements are governed by written agreement. Internal synthesis engines, off-English model weights, and private circuit topologies remain confidential proprietary trade secrets of Stateborn Labs Inc. and its licensors.
+© 2026 Stateborn Labs Inc. (Texas Corporation · Registered Office: 5900 Balcones Drive, Suite 100, Austin, TX 78731). Originated on Modified Superintelligence. Public reference source for local verification and summary receipts are provided for local technical verification; global standalone IP core licensing, single-team offline evaluations, and sponsored R&D engagements are governed by written agreement. Internal synthesis engines, off-English model weights, and private circuit topologies remain confidential proprietary trade secrets of Stateborn Labs Inc. and its licensors.

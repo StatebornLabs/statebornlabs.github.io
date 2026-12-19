@@ -1,0 +1,842 @@
+{
+  "aggregate": {
+    "binary": {
+      "max_prove_ms": 218.578,
+      "mean_prove_ms": 200.14600000000002,
+      "mean_prover_process_ms": 363.57785714285717,
+      "mean_setup_or_key_ms": 148.56214285714285,
+      "mean_verifier_process_ms": 322.20785714285716,
+      "mean_verify_ms": 195.74014285714287,
+      "median_prove_ms": 194.08,
+      "median_verify_ms": 196.293,
+      "min_prove_ms": 190.289,
+      "peak_prover_rss_bytes": 588382208,
+      "peak_verifier_rss_bytes": 277594112,
+      "proof_bytes": [
+        336336
+      ],
+      "records_s": 79.94164260090135
+    },
+    "binary_over_prime_bytes": 1751.75,
+    "binary_over_prime_rss": 1.6852972922239429,
+    "binary_over_prime_verify": 83.91603380695737,
+    "prime": {
+      "max_prove_ms": 672.36,
+      "mean_prove_ms": 661.2982857142857,
+      "mean_prover_process_ms": 5214.382857142858,
+      "mean_setup_or_key_ms": 4543.993142857143,
+      "mean_verifier_process_ms": 5.338,
+      "mean_verify_ms": 2.3325714285714287,
+      "median_prove_ms": 660.126,
+      "median_verify_ms": 2.345,
+      "min_prove_ms": 654.502,
+      "peak_prover_rss_bytes": 349126656,
+      "peak_verifier_rss_bytes": 3080192,
+      "proof_bytes": [
+        192
+      ],
+      "records_s": 24.194830601621746
+    },
+    "prime_over_binary_prove": 3.3040794505725106,
+    "test": {
+      "fn": 2,
+      "fp": 0,
+      "tn": 70,
+      "tp": 40
+    }
+  },
+  "backend": {
+    "protocol": "Binius64 ZK + Iron Spartan + joint BaseFold FRI, GHASH GF(2^128), SHA-256",
+    "rev": "487127b4af96f5d0c0bf2c960fcd0c706ef13b11",
+    "security": {
+      "draws": 189,
+      "full_bound_verified": false,
+      "query_error": "(5/8)^189 < 2^-128",
+      "rate": "1/4"
+    }
+  },
+  "benchmark_threads": 3,
+  "dataset": {
+    "doi": "10.24432/C5DW2B",
+    "license": "CC BY 4.0",
+    "test": 112,
+    "train": 343,
+    "validation": 114
+  },
+  "date": "2026-12-18",
+  "derived": {
+    "cold_ratio": 14.3,
+    "wide_records_s": 304.61
+  },
+  "execution": "PASS",
+  "observations": {
+    "batches": [
+      {
+        "binary": {
+          "bdd": null,
+          "core_us": 218542,
+          "fill_us": 36,
+          "n": 16,
+          "precheck_us": 39,
+          "proof_bytes": 336336,
+          "prove_us": 218578,
+          "rss_bytes": 528662528,
+          "setup_us": 150739,
+          "shape": {
+            "and": 1164,
+            "bmul": 0,
+            "fold_arities": [
+              4,
+              3,
+              3
+            ],
+            "fold_rounds": 19,
+            "fri_oracles": 4,
+            "fri_queries": 189,
+            "imul": 0,
+            "index_bits": 19,
+            "log_inv_rate": 2,
+            "log_len": 21,
+            "private_words": 1681,
+            "public_words": 17,
+            "zero": 564
+          },
+          "status": "PASS",
+          "wall_us": 380200
+        },
+        "binary_verify": {
+          "n": 16,
+          "proof_bytes": 336336,
+          "rss_bytes": 276922368,
+          "setup_us": 117240,
+          "status": "PASS",
+          "verify_us": 196792,
+          "wall_us": 320700,
+          "y": 27593
+        },
+        "id": "b0",
+        "prime": {
+          "key_read_ms": 4526.784,
+          "proof_bytes": 192,
+          "prove_ms": 658.66,
+          "rss_bytes": 343752704,
+          "status": "PASS",
+          "wall_us": 5194162
+        },
+        "prime_verify": {
+          "key_read_ms": 0.73,
+          "proof_bytes": 192,
+          "rss_bytes": 3031040,
+          "status": "PASS",
+          "verify_ms": 2.346,
+          "wall_us": 5263
+        }
+      },
+      {
+        "binary": {
+          "bdd": null,
+          "core_us": 190254,
+          "fill_us": 35,
+          "n": 16,
+          "precheck_us": 46,
+          "proof_bytes": 336336,
+          "prove_us": 190289,
+          "rss_bytes": 585449472,
+          "setup_us": 146418,
+          "shape": {
+            "and": 1164,
+            "bmul": 0,
+            "fold_arities": [
+              4,
+              3,
+              3
+            ],
+            "fold_rounds": 19,
+            "fri_oracles": 4,
+            "fri_queries": 189,
+            "imul": 0,
+            "index_bits": 19,
+            "log_inv_rate": 2,
+            "log_len": 21,
+            "private_words": 1681,
+            "public_words": 17,
+            "zero": 564
+          },
+          "status": "PASS",
+          "wall_us": 351323
+        },
+        "binary_verify": {
+          "n": 16,
+          "proof_bytes": 336336,
+          "rss_bytes": 276758528,
+          "setup_us": 119664,
+          "status": "PASS",
+          "verify_us": 196293,
+          "wall_us": 322840,
+          "y": 19748
+        },
+        "id": "b1",
+        "prime": {
+          "key_read_ms": 4541.084,
+          "proof_bytes": 192,
+          "prove_ms": 658.603,
+          "rss_bytes": 345620480,
+          "status": "PASS",
+          "wall_us": 5208353
+        },
+        "prime_verify": {
+          "key_read_ms": 0.693,
+          "proof_bytes": 192,
+          "rss_bytes": 3063808,
+          "status": "PASS",
+          "verify_ms": 2.329,
+          "wall_us": 5240
+        }
+      },
+      {
+        "binary": {
+          "bdd": null,
+          "core_us": 194045,
+          "fill_us": 35,
+          "n": 16,
+          "precheck_us": 41,
+          "proof_bytes": 336336,
+          "prove_us": 194080,
+          "rss_bytes": 584744960,
+          "setup_us": 144827,
+          "shape": {
+            "and": 1164,
+            "bmul": 0,
+            "fold_arities": [
+              4,
+              3,
+              3
+            ],
+            "fold_rounds": 19,
+            "fri_oracles": 4,
+            "fri_queries": 189,
+            "imul": 0,
+            "index_bits": 19,
+            "log_inv_rate": 2,
+            "log_len": 21,
+            "private_words": 1681,
+            "public_words": 17,
+            "zero": 564
+          },
+          "status": "PASS",
+          "wall_us": 353707
+        },
+        "binary_verify": {
+          "n": 16,
+          "proof_bytes": 336336,
+          "rss_bytes": 276480000,
+          "setup_us": 118987,
+          "status": "PASS",
+          "verify_us": 194674,
+          "wall_us": 321703,
+          "y": 4252
+        },
+        "id": "b2",
+        "prime": {
+          "key_read_ms": 4520.459,
+          "proof_bytes": 192,
+          "prove_ms": 660.126,
+          "rss_bytes": 344424448,
+          "status": "PASS",
+          "wall_us": 5189083
+        },
+        "prime_verify": {
+          "key_read_ms": 0.761,
+          "proof_bytes": 192,
+          "rss_bytes": 3063808,
+          "status": "PASS",
+          "verify_ms": 2.345,
+          "wall_us": 5668
+        }
+      },
+      {
+        "binary": {
+          "bdd": null,
+          "core_us": 205459,
+          "fill_us": 48,
+          "n": 16,
+          "precheck_us": 44,
+          "proof_bytes": 336336,
+          "prove_us": 205507,
+          "rss_bytes": 531316736,
+          "setup_us": 160570,
+          "shape": {
+            "and": 1164,
+            "bmul": 0,
+            "fold_arities": [
+              4,
+              3,
+              3
+            ],
+            "fold_rounds": 19,
+            "fri_oracles": 4,
+            "fri_queries": 189,
+            "imul": 0,
+            "index_bits": 19,
+            "log_inv_rate": 2,
+            "log_len": 21,
+            "private_words": 1681,
+            "public_words": 17,
+            "zero": 564
+          },
+          "status": "PASS",
+          "wall_us": 378604
+        },
+        "binary_verify": {
+          "n": 16,
+          "proof_bytes": 336336,
+          "rss_bytes": 277594112,
+          "setup_us": 125219,
+          "status": "PASS",
+          "verify_us": 194199,
+          "wall_us": 327170,
+          "y": 16384
+        },
+        "id": "b3",
+        "prime": {
+          "key_read_ms": 4568.169,
+          "proof_bytes": 192,
+          "prove_ms": 660.9,
+          "rss_bytes": 349126656,
+          "status": "PASS",
+          "wall_us": 5239406
+        },
+        "prime_verify": {
+          "key_read_ms": 0.713,
+          "proof_bytes": 192,
+          "rss_bytes": 3063808,
+          "status": "PASS",
+          "verify_ms": 2.242,
+          "wall_us": 5146
+        }
+      },
+      {
+        "binary": {
+          "bdd": null,
+          "core_us": 210730,
+          "fill_us": 34,
+          "n": 16,
+          "precheck_us": 39,
+          "proof_bytes": 336336,
+          "prove_us": 210764,
+          "rss_bytes": 529465344,
+          "setup_us": 151146,
+          "shape": {
+            "and": 1164,
+            "bmul": 0,
+            "fold_arities": [
+              4,
+              3,
+              3
+            ],
+            "fold_rounds": 19,
+            "fri_oracles": 4,
+            "fri_queries": 189,
+            "imul": 0,
+            "index_bits": 19,
+            "log_inv_rate": 2,
+            "log_len": 21,
+            "private_words": 1681,
+            "public_words": 17,
+            "zero": 564
+          },
+          "status": "PASS",
+          "wall_us": 382684
+        },
+        "binary_verify": {
+          "n": 16,
+          "proof_bytes": 336336,
+          "rss_bytes": 274120704,
+          "setup_us": 115223,
+          "status": "PASS",
+          "verify_us": 197506,
+          "wall_us": 319706,
+          "y": 56137
+        },
+        "id": "b4",
+        "prime": {
+          "key_read_ms": 4568.013,
+          "proof_bytes": 192,
+          "prove_ms": 663.937,
+          "rss_bytes": 347521024,
+          "status": "PASS",
+          "wall_us": 5242392
+        },
+        "prime_verify": {
+          "key_read_ms": 0.741,
+          "proof_bytes": 192,
+          "rss_bytes": 3047424,
+          "status": "PASS",
+          "verify_ms": 2.408,
+          "wall_us": 5418
+        }
+      },
+      {
+        "binary": {
+          "bdd": null,
+          "core_us": 190408,
+          "fill_us": 36,
+          "n": 16,
+          "precheck_us": 47,
+          "proof_bytes": 336336,
+          "prove_us": 190444,
+          "rss_bytes": 584728576,
+          "setup_us": 142947,
+          "shape": {
+            "and": 1164,
+            "bmul": 0,
+            "fold_arities": [
+              4,
+              3,
+              3
+            ],
+            "fold_rounds": 19,
+            "fri_oracles": 4,
+            "fri_queries": 189,
+            "imul": 0,
+            "index_bits": 19,
+            "log_inv_rate": 2,
+            "log_len": 21,
+            "private_words": 1681,
+            "public_words": 17,
+            "zero": 564
+          },
+          "status": "PASS",
+          "wall_us": 349070
+        },
+        "binary_verify": {
+          "n": 16,
+          "proof_bytes": 336336,
+          "rss_bytes": 275496960,
+          "setup_us": 122079,
+          "status": "PASS",
+          "verify_us": 197889,
+          "wall_us": 327803,
+          "y": 13497
+        },
+        "id": "b5",
+        "prime": {
+          "key_read_ms": 4514.219,
+          "proof_bytes": 192,
+          "prove_ms": 672.36,
+          "rss_bytes": 343769088,
+          "status": "PASS",
+          "wall_us": 5194425
+        },
+        "prime_verify": {
+          "key_read_ms": 0.672,
+          "proof_bytes": 192,
+          "rss_bytes": 3080192,
+          "status": "PASS",
+          "verify_ms": 2.492,
+          "wall_us": 5457
+        }
+      },
+      {
+        "binary": {
+          "bdd": null,
+          "core_us": 191326,
+          "fill_us": 34,
+          "n": 16,
+          "precheck_us": 39,
+          "proof_bytes": 336336,
+          "prove_us": 191360,
+          "rss_bytes": 588382208,
+          "setup_us": 143288,
+          "shape": {
+            "and": 1164,
+            "bmul": 0,
+            "fold_arities": [
+              4,
+              3,
+              3
+            ],
+            "fold_rounds": 19,
+            "fri_oracles": 4,
+            "fri_queries": 189,
+            "imul": 0,
+            "index_bits": 19,
+            "log_inv_rate": 2,
+            "log_len": 21,
+            "private_words": 1681,
+            "public_words": 17,
+            "zero": 564
+          },
+          "status": "PASS",
+          "wall_us": 349457
+        },
+        "binary_verify": {
+          "n": 16,
+          "proof_bytes": 336336,
+          "rss_bytes": 272859136,
+          "setup_us": 115045,
+          "status": "PASS",
+          "verify_us": 192828,
+          "wall_us": 315533,
+          "y": 144
+        },
+        "id": "b6",
+        "prime": {
+          "key_read_ms": 4569.224,
+          "proof_bytes": 192,
+          "prove_ms": 654.502,
+          "rss_bytes": 335380480,
+          "status": "PASS",
+          "wall_us": 5232859
+        },
+        "prime_verify": {
+          "key_read_ms": 0.744,
+          "proof_bytes": 192,
+          "rss_bytes": 3063808,
+          "status": "PASS",
+          "verify_ms": 2.166,
+          "wall_us": 5174
+        }
+      }
+    ],
+    "cert": {
+      "bdd": {
+        "bit": 7,
+        "domain": 65536,
+        "edges": 524288,
+        "elapsed_us": 4786,
+        "gate": 4,
+        "hi": 3557,
+        "lo": 3556,
+        "monotonicity_violation": "UNSAT",
+        "mutant": "SAT",
+        "mutated_y": [
+          1,
+          0
+        ],
+        "nodes": 31,
+        "ones": 26090
+      },
+      "core_us": 190102,
+      "fill_us": 16,
+      "n": 0,
+      "precheck_us": 17,
+      "proof_bytes": 330160,
+      "prove_us": 190118,
+      "rss_bytes": 588972032,
+      "setup_us": 145807,
+      "shape": {
+        "and": 409,
+        "bmul": 0,
+        "fold_arities": [
+          4,
+          3,
+          3
+        ],
+        "fold_rounds": 19,
+        "fri_oracles": 4,
+        "fri_queries": 189,
+        "imul": 0,
+        "index_bits": 19,
+        "log_inv_rate": 2,
+        "log_len": 21,
+        "private_words": 534,
+        "public_words": 17,
+        "zero": 172
+      },
+      "status": "PASS",
+      "wall_us": 354934
+    },
+    "commit": {
+      "circuit_root": "28312f59b1447b0324e4844b6722c70a44630290e2f2ddacf6dd19b4bd6ea011",
+      "status": "PASS",
+      "wall_us": 3660
+    },
+    "fit_summary": {
+      "eval_count": 1120000,
+      "eval_ns": 1342416,
+      "fit_us": 116890,
+      "rss_bytes": 3244032,
+      "status": "PASS",
+      "test": {
+        "fn": 2,
+        "fp": 0,
+        "tn": 70,
+        "tp": 40
+      },
+      "test_correct": 110,
+      "test_count": 112,
+      "train": {
+        "fn": 3,
+        "fp": 2,
+        "tn": 213,
+        "tp": 125
+      },
+      "validation": {
+        "fn": 3,
+        "fp": 0,
+        "tn": 72,
+        "tp": 39
+      },
+      "wall_us": 120877
+    },
+    "negative": {
+      "alternate_control": {
+        "n": 16,
+        "proof_bytes": 336336,
+        "rss_bytes": 277561344,
+        "setup_us": 120335,
+        "status": "PASS",
+        "verify_us": 204094,
+        "wall_us": 332612,
+        "y": 27593
+      },
+      "challenge": {
+        "bitflip": 128,
+        "duration_us": 25004520,
+        "false_accepts": 0,
+        "fixed_context": 3,
+        "framing": 2,
+        "random_trials": 512,
+        "rss_bytes": 276316160,
+        "seed": "0d5f2dbf11eb2c6f335f6995c00ca021934b10047bfe2c547f3d6504aaeda6fb",
+        "status": "PASS",
+        "wall_us": 25328185,
+        "wrong_circuit_root": 128,
+        "wrong_input_root": 128,
+        "wrong_output": 128
+      },
+      "injections": {
+        "bad_wire_constraints_rejected": 128,
+        "identical_y_swap": true,
+        "nonmonotone_rehashed_rejected": true,
+        "rss_bytes": 1041268736,
+        "status": "PASS",
+        "two_bit_proofs_valid_under_relaxed_relation": 8,
+        "wall_us": 3531900
+      },
+      "swap": {
+        "reason": "Error: inner verification error: shift reduction error: verification failure",
+        "status": "REJECT",
+        "wall_us": 169311
+      },
+      "unapproved_pin": {
+        "reason": "Error: unapproved circuit",
+        "status": "REJECT",
+        "wall_us": 2474
+      },
+      "wire_proofs": [
+        {
+          "reason": "Error: inner verification error: shift reduction error: verification failure",
+          "status": "REJECT",
+          "wall_us": 168045
+        },
+        {
+          "reason": "Error: inner verification error: shift reduction error: verification failure",
+          "status": "REJECT",
+          "wall_us": 170794
+        },
+        {
+          "reason": "Error: inner verification error: shift reduction error: verification failure",
+          "status": "REJECT",
+          "wall_us": 161160
+        },
+        {
+          "reason": "Error: inner verification error: shift reduction error: verification failure",
+          "status": "REJECT",
+          "wall_us": 168216
+        },
+        {
+          "reason": "Error: inner verification error: shift reduction error: verification failure",
+          "status": "REJECT",
+          "wall_us": 166120
+        },
+        {
+          "reason": "Error: inner verification error: shift reduction error: verification failure",
+          "status": "REJECT",
+          "wall_us": 167643
+        },
+        {
+          "reason": "Error: inner verification error: shift reduction error: verification failure",
+          "status": "REJECT",
+          "wall_us": 170709
+        },
+        {
+          "reason": "Error: inner verification error: shift reduction error: verification failure",
+          "status": "REJECT",
+          "wall_us": 171921
+        }
+      ]
+    },
+    "policy_verify": {
+      "n": 0,
+      "proof_bytes": 330160,
+      "rss_bytes": 276578304,
+      "setup_us": 118150,
+      "status": "PASS",
+      "verify_us": 181909,
+      "wall_us": 435186,
+      "y": 0
+    },
+    "prime_wrong_statement": {
+      "reason": "Error: proof rejected",
+      "status": "REJECT",
+      "wall_us": 5322
+    },
+    "repeat": {
+      "bdd": null,
+      "core_us": 199897,
+      "fill_us": 34,
+      "n": 16,
+      "precheck_us": 41,
+      "proof_bytes": 336336,
+      "prove_us": 199931,
+      "rss_bytes": 528891904,
+      "setup_us": 146046,
+      "shape": {
+        "and": 1164,
+        "bmul": 0,
+        "fold_arities": [
+          4,
+          3,
+          3
+        ],
+        "fold_rounds": 19,
+        "fri_oracles": 4,
+        "fri_queries": 189,
+        "imul": 0,
+        "index_bits": 19,
+        "log_inv_rate": 2,
+        "log_len": 21,
+        "private_words": 1681,
+        "public_words": 17,
+        "zero": 564
+      },
+      "status": "PASS",
+      "wall_us": 357456
+    },
+    "setup_prime": {
+      "constraints": 80137,
+      "pk_bytes": 50673648,
+      "rss_bytes": 413859840,
+      "setup_ms": 1496.717,
+      "status": "PASS",
+      "vk_bytes": 632,
+      "wall_us": 1697859
+    },
+    "status": "PASS",
+    "wide": {
+      "prover": {
+        "bdd": null,
+        "core_us": 210037,
+        "fill_us": 70,
+        "n": 64,
+        "precheck_us": 83,
+        "proof_bytes": 342528,
+        "prove_us": 210107,
+        "rss_bytes": 549126144,
+        "setup_us": 165921,
+        "shape": {
+          "and": 2655,
+          "bmul": 0,
+          "fold_arities": [
+            4,
+            3,
+            3
+          ],
+          "fold_rounds": 19,
+          "fri_oracles": 4,
+          "fri_queries": 189,
+          "imul": 0,
+          "index_bits": 19,
+          "log_inv_rate": 2,
+          "log_len": 21,
+          "private_words": 4247,
+          "public_words": 17,
+          "zero": 1639
+        },
+        "status": "PASS",
+        "wall_us": 388464
+      },
+      "verifier": {
+        "n": 64,
+        "proof_bytes": 342528,
+        "rss_bytes": 292798464,
+        "setup_us": 139505,
+        "status": "PASS",
+        "verify_us": 169472,
+        "wall_us": 316280,
+        "y": 4611704281922563017
+      }
+    }
+  },
+  "platform": "Modified Superintelligence",
+  "proof_digests": {
+    "b0.g16": "ee54617981b981fd7bd5ff287e67386e363086ccf398fc8ea55d57cfada615e3",
+    "b0.zk": "ee89c8448ce1fa5589547148700b1c6c1ba3d8d88f8f3267d385782651004037",
+    "b1.g16": "27c8b7e7efc4f51aa950b5cd3960538a457e422d91f80be5c2364dbe5ee2d8cd",
+    "b1.zk": "def0297268b2cd02e6dfacffb245546125cd779b33a5d074ab8237ec31dd0b85",
+    "b2.g16": "cac5adf223db6aa810a9bc9bc7117b0fe11756ff568b73d464745b286b95ac64",
+    "b2.zk": "1773d69df9c26b0871effcf669a20440000ea377e0ebd21d7ed9a7b105af652b",
+    "b3.g16": "1c10dcdd10aac42839b237458f190690f5d4e1a47c54847c6b2ca40222d46ca6",
+    "b3.zk": "bf67976c6162ca274ff9ca1e5b06475d482275cc72585009f229b523f62df6ce",
+    "b4.g16": "612ab1fd734672ce50281fa4ab861eb7740fc079c1d64ab05b90bff08fa797fa",
+    "b4.zk": "9ab95fd5113b65e45c2bd5e39da3f4796fa146e80df5d971664a0c71623527d5",
+    "b5.g16": "280a16232ce8b585e5313a20bef402c6ecb2460adb9175d55997a8f183843064",
+    "b5.zk": "ba8429b5c43e57b042bec0e681318b62a633fd445634f3e24aca94833699c0cf",
+    "b6.g16": "e4186532a20295560ad108b3816d1e5d9f1cf692486471c4a83b2bad27353adf",
+    "b6.zk": "a5a69d0614b4b9fd80d5338b4edc6b6975933a44a88e325553238a61b292937a",
+    "cert.zk": "e3b31d99c4caa6ce39eebe556fc53c12adb8f5d2ec7b9a80cf15c59a5b8840f6",
+    "wide.zk": "25dc70a4a45718ef32de6ec57d4d6cd52f58834519912670b54a80b1b1145a5e"
+  },
+  "public_fixture": {
+    "cells": 51,
+    "comparable": 43046721,
+    "comparators": 5,
+    "decomposed": 35,
+    "direct": 5,
+    "edges": 524288,
+    "fault_falls": 9900,
+    "masks": [
+      "E8A0",
+      "E0A0",
+      "A888",
+      "E880",
+      "FEE8"
+    ],
+    "mutant_ones": 24440,
+    "nodes": 31,
+    "ones": 26090,
+    "pairs": 4294967296,
+    "rails": 2,
+    "reduction": 4,
+    "scope": "Independent 51-cell dual-path example. No fitted masks or private openings.",
+    "states": 65536,
+    "suppressed": 1650
+  },
+  "publisher": "Stateborn Labs Inc.",
+  "qualification": "Research build. End-to-end >=100-bit Fiat-Shamir soundness not established. Cold first touch exceeded 60 seconds.",
+  "relation": {
+    "batches": 7,
+    "edges": 160,
+    "endpoints": 10,
+    "global_check": "Independent ROBDD outside the proof",
+    "input_flags": 16,
+    "logical_lut4": 5,
+    "private_table_bits": 80,
+    "rows_per_batch": 16
+  },
+  "release": "TR-2026-08 (Rev 1.0)",
+  "report_id": "TR-2026-08",
+  "revision": "1.0",
+  "scope": "Recorded experiment and independent public fixture. Offline checks cover the fixture and receipt arithmetic.",
+  "sealed_utc": "2026-12-18T19:21:31.819380+00:00",
+  "toolchain": {
+    "cargo": "cargo 1.98.1 (797e8a9bc 2026-08-05)",
+    "cc": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+    "cpu": "Apple M3 Max",
+    "os": "27.0",
+    "platform": "Darwin arm64",
+    "rust": "rustc 1.98.1 (48a229cea 2026-09-01)\nbinary: rustc\ncommit-hash: 48a229ceaefd4985c50990b14116b6d856af0985\ncommit-date: 2026-09-01\nhost: aarch64-apple-darwin\nrelease: 1.98.1\nLLVM version: 22.1.8"
+  }
+}

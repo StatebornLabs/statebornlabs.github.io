@@ -241,9 +241,9 @@
         This companion repository hosts public zero-dependency ISO C11 reference source for local verification and blinded SHA-256 campaign manifests accompanying the full technical briefs published on <a href="https://statebornlabs.com/">statebornlabs.com</a> (machine-readable architecture index: <a href="https://statebornlabs.com/llms.txt">statebornlabs.com/llms.txt</a>).
       </p>
 
-      <h2>1. Verify both releases locally</h2>
+      <h2>1. Verify published releases locally</h2>
       <p>
-        Clone the <a href="https://github.com/StatebornLabs/statebornlabs.github.io">verification repository</a>. Each target checks <a href="/SHA256SUMS.txt">SHA256SUMS.txt</a> first and builds fresh binaries for both releases.
+        Clone the <a href="https://github.com/StatebornLabs/statebornlabs.github.io">verification repository</a>. Each target checks <a href="/SHA256SUMS.txt">SHA256SUMS.txt</a> first and builds fresh binaries for TR-2026-05 through TR-2026-08.
       </p>
       <pre>git clone https://github.com/StatebornLabs/statebornlabs.github.io.git
 cd statebornlabs.github.io
@@ -252,7 +252,30 @@ make verify-gpr</pre>
       <p>
         The audited AArch64 and x86_64 verifier builds with <code>-mgeneral-regs-only</code> contained 0 floating-point and 0 SIMD instructions. This applies to the compiled verifier code. Default optimization can emit vector instructions.
       </p>
-      <h2>2. Applied proofs &middot; TR-2026-06 (Rev 1.0.1)</h2>
+
+      <h2>2. Zero-knowledge LUT4 &amp; monotonicity &middot; TR-2026-08 (Rev 1.0)</h2>
+      <p>
+        An independent 51-<code>LUT4</code> ISO C11 implementation checks a 31-node clean <code>ROBDD</code> (<code>16/16</code> UNSAT falling-edge queries, <code>65,536/65,536</code> scalar states, <code>524,288/524,288</code> rising edges) and proves monotonicity implication over all <code>4,294,967,296/4,294,967,296</code> ordered 16-bit input pairs, catching root bit-7 fault <code>0x0DE4 &rarr; 0x0DE5</code>. The companion Python receipt verifier validates the <code>7/7</code> paired <code>Binius64</code> vs. <code>Groth16</code> runs (<code>3.30&times;</code> batch, <code>14.3&times;</code> cold-process, <code>304.61 records/s</code> at 64 rows, <code>0/512</code> false accepts).
+      </p>
+      <p class="artifact-links">
+        <a href="https://statebornlabs.com/tr-2026-08/">Read the technical brief</a>
+        <a href="/tr-2026-08/policy.c">C11 verifier</a>
+        <a href="/tr-2026-08/verify_tr08.py">Python receipt verifier</a>
+        <a href="/tr-2026-08/tr-2026-08-receipt.json">Verified receipt</a>
+      </p>
+
+      <h2>3. Metabolic agent silicon &amp; 2<sup>32</sup> collar &middot; TR-2026-07 (Rev 1.0)</h2>
+      <p>
+        Synthesizes 272 <code>LUT4</code> truth bits from Boolean equations and proves <code>ROBDD</code> equivalence and one-hot partitioning over all <code>4,294,967,296/4,294,967,296</code> (<code>2<sup>32</sup></code>) permission/epoch/revocation states (<code>8/8</code> one-bit LUT faults caught <code>SAT</code>, <code>6/6</code> hardware vectors matched), alongside receipt verification for the <code>0.124 ms</code> 16-channel <code>HotHBM2</code> <code>VU47P</code> run (<code>819.20 GB/s</code> dual-card pod read, <code>500,000,000/500,000,000</code> post-repair checks), <code>1.04T</code> Xeon <code>RAPL</code> aggregates, and <code>IHP 130 nm SG13G2</code> layout signoff.
+      </p>
+      <p class="artifact-links">
+        <a href="https://statebornlabs.com/tr-2026-07/">Read the technical brief</a>
+        <a href="/tr-2026-07/collar.c">C11 verifier</a>
+        <a href="/tr-2026-07/verify_tr07.py">Python receipt verifier</a>
+        <a href="/tr-2026-07/tr-2026-07-receipt.json">Verified receipt</a>
+      </p>
+
+      <h2>4. Applied proofs &middot; TR-2026-06 (Rev 1.0.1)</h2>
       <p>
         A single ISO C11 file decodes the 108-byte ARMv6-M Thumb ECG routine, computes all nine cycle classes across 4,294,967,296 combinations, and replays the 46-cycle worst case. It also checks the two-gate cytology circuit on 128 inputs and rejects all 32 single-bit truth-table mutations. Dataset scores and TFHE timings come from separate experiments.
       </p>
@@ -262,7 +285,7 @@ make verify-gpr</pre>
         <a href="/tr-2026-06/public_tr06_verified_summary.json">Verified summary</a>
       </p>
 
-      <h2>3. Hardware collar &middot; TR-2026-05 (Rev 1.1.2)</h2>
+      <h2>5. Hardware collar &middot; TR-2026-05 (Rev 1.1.2)</h2>
       <p>
         The standalone fixture verifies a disclosed non-proprietary public <code>64</code>-gate circuit across all <code>65,536 (2<sup>16</sup>)</code> input states and checks the three-authority <code>ABA</code> reference event model locally without board control or commitment opening. Comparing the <code>35</code>-state / <code>280</code>-transition reference model against <code>Begin-Only</code>, <code>Presence-Endpoint</code>, permanent mid-job <code>Stop-All Latch</code>, and <code>Stateborn Continuous-Interval</code> rules yields <code>26/280</code>, <code>7/280</code>, <code>28/560</code> (<code>70</code> reachable paired states), and <code>0/280</code> event-output disagreements.
       </p>
@@ -278,8 +301,19 @@ make verify-gpr</pre>
         <a href="/tr-2026-05/public_tr05_verified_summary.json" title="tr-2026-05/public_tr05_verified_summary.json">Campaign summary</a>
       </p>
 
-      <h2>4. Canonical Technical Releases on statebornlabs.com</h2>
+      <h2>6. Canonical Technical Releases on statebornlabs.com</h2>
       <div class="release-list">
+        <div class="release-item">
+          <strong>Release 07 &middot; TR-2026-08 (Rev 1.0) &middot; Binary-Field Zero-Knowledge LUT4 Inference &amp; In-Circuit ROBDD Monotonicity Certificates</strong>
+          <p>Transparent Binius64 binary-field zero-knowledge LUT4 proving (3.30&times; batch speedup and 14.3&times; cold-process speedup over Groth16 across 7/7 paired 16-row runs on 112/112 held-out WDBC cases, 304.61 records/s at 64 rows, 0/512 false accepts) paired with an independent 51-LUT4, 31-node ROBDD monotonicity proof over all 4,294,967,296/4,294,967,296 ordered 16-bit input pairs (0x0DE4 &rarr; 0x0DE5 fault witness caught in &lt; 7 ms).</p>
+          <a href="https://statebornlabs.com/tr-2026-08/">Read Canonical Release TR-2026-08 on statebornlabs.com &rarr;</a>
+        </div>
+
+        <div class="release-item">
+          <strong>Release 06 &middot; TR-2026-07 (Rev 1.0) &middot; Metabolic Agent Silicon &amp; Self-Healing Hardware Collars</strong>
+          <p>Sub-millisecond 0.124 ms 16-channel HotHBM2 top-8 sparse-MoE execution on physical VU47P silicon (819.20 GB/s 64-channel dual-card pod read, 500,000,000/500,000,000 sampled 64-bit checks after CDO bank repair), exhaustive 4,294,967,296/4,294,967,296 (2<sup>32</sup>) 17-LUT4 ROBDD permission/revocation collar equivalence (8/8 fault mutants caught SAT), 1.04T Xeon RAPL energy scaling (-88.27% on six hits, 128/128 near-miss rejections), and IHP 130 nm SG13G2 physical signoff (10/10 TinyTapeout prechecks, 0 LVS mismatches).</p>
+          <a href="https://statebornlabs.com/tr-2026-07/">Read Canonical Release TR-2026-07 on statebornlabs.com &rarr;</a>
+        </div>
         <div class="release-item">
           <strong>Release 05 &middot; TR-2026-06 (Rev 1.0.1) &middot; Exhaustive Proofs for a 108-Byte ECG Routine and a Two-Gate Cytology Rule, with Encrypted TFHE Evaluation</strong>
           <p>The 108-byte ECG routine met the 88-cycle deadline under the zero-wait ARMv6-M timing model. Its 26 output and state bits matched a 2,106-gate circuit. In a separate TFHE experiment, encrypted results matched plaintext on 114/114 cases per model. The two-gate LUT4 and trained linear models agreed on all 114 held-out cases yet differed on 14 of 128 possible inputs.</p>
